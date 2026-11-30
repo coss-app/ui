@@ -18,6 +18,11 @@ const fontWeight = [
   { selector: `TemplateElement[value.raw=${FONT_WEIGHT}]`, message: "字重只用 400／500／600，不用 font-bold／extrabold／black。" },
 ];
 
+const transitionAll = [
+  { selector: "Literal[value=/\\btransition-(all(?![\\w-])|\\[all[,_\\]])/]", message: "不用 transition-all，列出實際變化的屬性（transition-[background-color,box-shadow]）。" },
+  { selector: "TemplateElement[value.raw=/\\btransition-(all(?![\\w-])|\\[all[,_\\]])/]", message: "不用 transition-all，列出實際變化的屬性（transition-[background-color,box-shadow]）。" },
+];
+
 export default defineConfig([
   { ignores: ["**/storybook-static/**", "**/dist/**", "**/node_modules/**", "**/.cache/**"] },
   {
@@ -67,7 +72,7 @@ export default defineConfig([
   {
     files: ["packages/ui/src/**/*.{ts,tsx}"],
     rules: {
-      "no-restricted-syntax": ["error", asChild, ...fontWeight],
+      "no-restricted-syntax": ["error", asChild, ...fontWeight, ...transitionAll],
       "no-restricted-imports": [
         "error",
         {
