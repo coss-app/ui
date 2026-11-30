@@ -87,3 +87,21 @@ describe("coss/no-comments（CSS）", () => {
     assert.equal(result.messages.length, 0);
   });
 });
+
+describe("transition-all（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const file = new URL("../packages/ui/src/components/ui/x.tsx", import.meta.url).pathname;
+  const lint = async (source) => (await eslint.lintText(source, { filePath: file }))[0].messages;
+
+  it("擋下 transition-all 與 transition-[all]，含模板字串", async () => {
+    assert.equal((await lint('export const a = "flex transition-all";\n')).length, 1);
+    assert.equal((await lint('export const a = "flex transition-[all]";\n')).length, 1);
+    assert.equal((await lint("export const a = `flex transition-all`;\n")).length, 1);
+    assert.equal((await lint('export const a = "transition-[all_150ms]";\n')).length, 1);
+    assert.equal((await lint('export const a = "transition-[all,color]";\n')).length, 1);
+  });
+
+  it("放行列出屬性的 transition", async () => {
+    assert.equal((await lint('export const a = "transition-[background-color,box-shadow] transition-colors";\n')).length, 0);
+  });
+});

@@ -1,10 +1,12 @@
+# @coss-app/ui
+
 - 代碼庫是你的，永遠由你開發與維護。
 - 每次犯錯，有優先寫成 lint rule；再用測試，自己驗收。
 - 嚴禁在代碼寫任何註釋。
 
 ## 專案
 
-`@coss-app/ui`：coss 公司 React 組件庫，shadcn/ui **Base UI 版 base-nova**＋Tailwind v4，發佈到 npmjs（公開，MIT；repo 也是公開）。文件站（Storybook）https://ui.coss.com.tw。視覺規範 `DESIGN.md`。
+`@coss-app/ui`：coss 公司 React 組件庫，shadcn/ui **Base UI 版 base-nova**＋Tailwind v4，發佈到 npmjs（公開，MIT；repo 也是公開）。文件站（Storybook）[ui.coss.com.tw](https://ui.coss.com.tw)。視覺規範 `DESIGN.md`。
 
 npm workspaces：`packages/ui` → `@coss-app/ui`（發佈套件）；`apps/storybook` → `@coss-app/docs`（private；勿命名為 `storybook`：與 npm 套件同名，`changeset version` 誤判依賴版本）。
 
