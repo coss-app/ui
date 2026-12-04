@@ -22,13 +22,18 @@ export function findComments(file, text) {
   return hits;
 }
 
+function targetFiles(args) {
+  const files = args.length
+    ? args
+    : execSync("git ls-files --cached --others --exclude-standard", { cwd: ROOT, encoding: "utf8" }).split("\n");
+  return files.filter((f) => /\.(html|ya?ml)$/.test(f));
+}
+
 function main() {
-  const files = execSync("git ls-files --cached --others --exclude-standard", { cwd: ROOT, encoding: "utf8" })
-    .split("\n")
-    .filter((f) => /\.(html|ya?ml)$/.test(f));
+  const files = targetFiles(process.argv.slice(2));
   let failed = 0;
   for (const file of files) {
-    for (const line of findComments(file, readFileSync(path.join(ROOT, file), "utf8"))) {
+    for (const line of findComments(file, readFileSync(path.resolve(ROOT, file), "utf8"))) {
       console.error(`✗ ${file}:${line} 程式碼不得有註釋`);
       failed++;
     }

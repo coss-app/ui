@@ -27,6 +27,9 @@ describe("skill 的 check-usage.mjs", () => {
     ["as-child", "<DialogTrigger asChild />"],
     ["radix-state-selector", '<div className="data-[state=open]:flex" />'],
     ["local-ui-import", 'import { Button } from "@/components/ui/button";'],
+    ["disable-zoom", 'const viewport = "width=device-width, user-scalable=no";'],
+    ["disable-zoom", "export const viewport = { maximumScale: 1, userScalable: false };"],
+    ["positive-tabindex", "<div tabIndex={2} />"],
   ];
 
   for (const [id, source] of cases) {
@@ -45,6 +48,12 @@ describe("skill 的 check-usage.mjs", () => {
       file,
       'import { Button } from "@coss-app/ui/components/button";\nconst a = <Button className="bg-primary text-foreground font-semibold" />;\nconst b = "#00a756"; coss-ui-ignore\n',
     );
+    assert.equal(run(file).status, 0);
+  });
+
+  it("放行 tabIndex 0、-1 與 maximum-scale 大於 1", () => {
+    const file = path.join(dir, "ok-a11y.tsx");
+    fs.writeFileSync(file, 'const a = <div tabIndex={0} />;\nconst b = <div tabIndex={-1} />;\nconst v = "width=device-width, maximum-scale=5";\n');
     assert.equal(run(file).status, 0);
   });
 });

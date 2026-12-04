@@ -10,7 +10,7 @@ paths:
 # Claude Code skill（plugins/coss-ui）維護
 
 - 分發：repo 即 plugin marketplace（`.claude-plugin/marketplace.json`，消費端 `/plugin marketplace add coss-app/ui`）；`npx skills add coss-app/ui --skill coss-ui` 掃 repo 內 `SKILL.md`。
-- skill 目錄 = `plugins/coss-ui/skills/coss-ui/`。手寫：`SKILL.md`、`references/{decision-guide,design-rules,ux-rules,patterns,setup}.md`（UX 規則只寫在 `ux-rules.md`，`design-rules.md`、`decision-guide.md` 對應處只放連結）。產生、勿手改：`references/components.md`、`tokens.md`、`plugins/coss-ui/manifest.json`（`npm run manifest`；來源為組件匯出與 cva variants、story 的 `meta.title`、`globals.css`、`scripts/*-notes.json`）。
+- skill 目錄 = `plugins/coss-ui/skills/coss-ui/`。手寫：`SKILL.md`、`references/{decision-guide,design-rules,ux-rules,patterns,setup}.md`（UX 規則只寫在 `ux-rules.md`，`design-rules.md`、`decision-guide.md` 對應處只放連結）。產生、勿手改：`references/components.md`、`tokens.md`（`npm run manifest`；來源為組件匯出與 cva variants、story 的 `meta.title`、`globals.css`、`scripts/*-notes.json`）。
 - 新增組件：`scripts/component-notes.json` 補一句用途（缺或多都失敗）→ `npm run manifest` → 視需要更新 `decision-guide.md`。
 - `plugin.json` 刻意不設 `version`：無 version 時以 git commit 判斷更新，main 每次改動同事都拿得到。
 - `scripts/parse-exports.mjs` 與文件站 `docs-page.tsx` 共用；改它兩邊都受影響。

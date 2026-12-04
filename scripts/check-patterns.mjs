@@ -32,6 +32,8 @@ try {
         strict: true,
         skipLibCheck: true,
         noEmit: true,
+        incremental: true,
+        tsBuildInfoFile: path.join(ROOT, ".cache/patterns.tsbuildinfo"),
         baseUrl: ROOT,
         paths: {
           "@/*": [`${ui}/*`],
@@ -44,7 +46,7 @@ try {
     }),
   );
 
-  const tsc = spawnSync("npx", ["tsc", "-p", path.join(WORK, "tsconfig.json")], { cwd: ROOT, encoding: "utf8" });
+  const tsc = spawnSync(path.join(ROOT, "node_modules/.bin/tsc"), ["-p", path.join(WORK, "tsconfig.json")], { cwd: ROOT, encoding: "utf8" });
   if (tsc.status !== 0) {
     failed = true;
     console.error(tsc.stdout + tsc.stderr);

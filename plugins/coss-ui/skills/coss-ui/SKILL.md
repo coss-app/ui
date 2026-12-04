@@ -23,6 +23,7 @@ coss 公司通用組件庫：65 個 Base UI 組件＋Tailwind v4＋一份 `globa
 8. **按鈕內圖示**加 `data-icon="inline-start"` 或 `"inline-end"`（內距自動調整）：`<Button><PlusIcon data-icon="inline-start" />建立工單</Button>`。圖示用 `lucide-react`。
 9. **深色模式靠 `<html class="dark">`**，`dark:` 前綴跟著它走。用 token 就不必寫兩套顏色。
 10. **狀態選擇器**是 `data-open`、`data-checked`（Base UI），不是 Radix 的 `data-[state=open]`。
+11. **不停用縮放、不用正的 `tabindex`**：不寫 `user-scalable=no`、`maximum-scale=1`；`tabindex` 只用 0 或 -1。
 
 ## 設計判斷
 

@@ -12,7 +12,6 @@ const PKG_JSON = path.join(ROOT, "packages/ui/package.json");
 const NOTES_JSON = path.join(ROOT, "scripts/component-notes.json");
 const TOKEN_NOTES_JSON = path.join(ROOT, "scripts/token-notes.json");
 const PLUGIN_DIR = path.join(ROOT, "plugins/coss-ui");
-const MANIFEST_JSON = path.join(PLUGIN_DIR, "manifest.json");
 const REFERENCES_DIR = path.join(PLUGIN_DIR, "skills/coss-ui/references");
 
 const DOCS_ORIGIN = "https://ui.coss.com.tw";
@@ -284,26 +283,6 @@ function main() {
   const components = collectComponents(notes);
   const tokens = collectTokens(read(GLOBALS_CSS), JSON.parse(read(TOKEN_NOTES_JSON)));
 
-  const manifest = {
-    package: pkg.name,
-    version: pkg.version,
-    docs: DOCS_ORIGIN,
-    categories: CATEGORY_ORDER,
-    components: components.map(({ slug, name, description, import: importSnippet, exports, category, title, docsUrl, variants }) => ({
-      slug,
-      name,
-      description,
-      importPath: `@coss-app/ui/components/${slug}`,
-      import: importSnippet,
-      exports,
-      category,
-      title,
-      docsUrl,
-      variants,
-    })),
-    tokens,
-  };
-
   if (errors.length > 0) {
     console.error(`manifest 產生失敗（${errors.length} 個問題）：`);
     for (const e of errors) console.error(`  - ${e}`);
@@ -311,7 +290,6 @@ function main() {
   }
 
   const outputs = new Map([
-    [MANIFEST_JSON, JSON.stringify(manifest, null, 2) + "\n"],
     [path.join(REFERENCES_DIR, "components.md"), renderComponentsMd(components, pkg.version)],
     [path.join(REFERENCES_DIR, "tokens.md"), renderTokensMd(tokens, pkg.version)],
   ]);

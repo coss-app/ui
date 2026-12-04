@@ -11,6 +11,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../../.cache/docs.tsbuildinfo",
     "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
@@ -20,5 +22,5 @@
       "@coss-app/ui/hooks/*": ["../../packages/ui/src/hooks/*"]
     }
   },
-  "include": ["stories", ".storybook"]
+  "include": ["stories", ".storybook", "../../packages/ui/src"]
 }
