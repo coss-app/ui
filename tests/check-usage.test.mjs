@@ -28,6 +28,7 @@ describe("skill 的 check-usage.mjs", () => {
     ["radix-state-selector", '<div className="data-[state=open]:flex" />'],
     ["local-ui-import", 'import { Button } from "@/components/ui/button";'],
     ["disable-zoom", 'const viewport = "width=device-width, user-scalable=no";'],
+    ["disable-zoom", "export const viewport = { maximumScale: 1, userScalable: false };"],
     ["positive-tabindex", "<div tabIndex={2} />"],
   ];
 

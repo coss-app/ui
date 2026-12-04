@@ -17,7 +17,7 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "check:shadcn-css": "node scripts/check-shadcn-css.mjs",
     "check:patterns": "node scripts/check-patterns.mjs",
-    "verify": "npm run typecheck && npm run typecheck -w @coss-app/docs && npm run lint && npm test && npm run manifest -- --check && npm run check:deps && npm run check:shadcn-css && npm run check:patterns"
+    "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.0",

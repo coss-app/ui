@@ -51,8 +51,8 @@ const RULES = [
   },
   {
     id: "disable-zoom",
-    re: /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?(?![\d.])/,
-    message: "不停用縮放：移除 user-scalable=no、maximum-scale=1，見 references/ux-rules.md「5. 觸控與輸入」",
+    re: /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?(?![\d.])|\buserScalable\s*:\s*(?:false|0|["']no["'])|\bmaximumScale\s*:\s*1(?![\d.])/,
+    message: "不停用縮放：移除 user-scalable=no、maximum-scale=1（含 Next.js viewport 的 userScalable、maximumScale），見 references/ux-rules.md「5. 觸控與輸入」",
   },
   {
     id: "positive-tabindex",

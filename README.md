@@ -81,6 +81,7 @@ tests/                    # node:test 測試
 .github/workflows/        # CI、文件站部署、發佈
 eslint.config.mjs         # lint 設定
 DESIGN.md                 # 設計規範
+REVIEW.md                 # Review 指引
 CLAUDE.md                 # 專案指引
 package.json              # workspace 設定
 up-design/                # up-design 報告
@@ -96,6 +97,7 @@ up-design/                # up-design 報告
 | `scripts/check-patterns.mjs`      | 驗證範本 tsx，由 `npm run check:patterns` 呼叫   |
 | `scripts/check-shadcn-css.mjs`    | 比對上游 CSS，由 `npm run check:shadcn-css` 呼叫 |
 | `scripts/parse-exports.mjs`       | 解析組件匯出，文件站與 skill manifest 共用       |
+| `scripts/verify.mjs`              | 平行跑全部檢查，由 `npm run verify` 呼叫         |
 
 ## ⚡ 指令
 
@@ -108,7 +110,7 @@ up-design/                # up-design 報告
 | `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…    |
 | `npm run typecheck`        | 型別檢查                                            |
 | `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml    |
-| `npm test`                 | lint 規則、check-usage、alias 一致性測試            |
+| `npm test`                 | lint 規則、check-usage、hook、alias 一致性測試      |
 | `npm run build`            | 建置套件到 `packages/ui/dist`                       |
 | `npm run build-storybook`  | 建置文件站靜態檔                                    |
 | `npm run changeset`        | 新增待發佈變更                                      |

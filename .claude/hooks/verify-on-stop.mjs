@@ -1,13 +1,13 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
 const STAMP = path.join(ROOT, ".claude/.verify-hash");
 const input = JSON.parse(readFileSync(0, "utf8") || "{}");
 
-const git = (...args) => spawnSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout;
+const git = (...args) => spawnSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).stdout ?? "";
 
 const status = git("status", "--porcelain");
 if (!status.trim()) process.exit(0);
@@ -16,8 +16,8 @@ const hash = createHash("sha256");
 hash.update(status);
 hash.update(git("diff", "HEAD"));
 for (const file of git("ls-files", "--others", "--exclude-standard").split("\n").filter(Boolean)) {
-  hash.update(file);
-  hash.update(readFileSync(path.join(ROOT, file)));
+  const stat = lstatSync(path.join(ROOT, file), { throwIfNoEntry: false });
+  hash.update(`${file}\0${stat ? `${stat.size}:${stat.mtimeMs}` : "missing"}\0`);
 }
 const digest = hash.digest("hex");
 
