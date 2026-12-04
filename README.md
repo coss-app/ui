@@ -81,23 +81,42 @@ tests/                    # node:test 測試
 .github/workflows/        # CI、文件站部署、發佈
 eslint.config.mjs         # lint 設定
 DESIGN.md                 # 設計規範
+CLAUDE.md                 # 專案指引
+package.json              # workspace 設定
+up-design/                # up-design 報告
 ```
+
+## 📜 腳本
+
+| Script                            | Purpose                                          |
+| --------------------------------- | ------------------------------------------------ |
+| `scripts/build-manifest.mjs`      | 產生 skill 索引，由 `npm run manifest` 呼叫      |
+| `scripts/check-no-comments.mjs`   | 無註釋檢查，由 `npm run lint` 呼叫               |
+| `scripts/check-no-shadcn-dep.mjs` | 檢查未依賴 shadcn，由 `npm run check:deps` 呼叫  |
+| `scripts/check-patterns.mjs`      | 驗證範本 tsx，由 `npm run check:patterns` 呼叫   |
+| `scripts/check-shadcn-css.mjs`    | 比對上游 CSS，由 `npm run check:shadcn-css` 呼叫 |
+| `scripts/parse-exports.mjs`       | 解析組件匯出，文件站與 skill manifest 共用       |
 
 ## ⚡ 指令
 
 開發這個 repo 不需要 token，`npm install` 直接用 workspace 原始碼。
 
-| 指令                      | 用途                                                |
-| ------------------------- | --------------------------------------------------- |
-| `npm install`             | 安裝依賴                                            |
-| `npm run storybook`       | 啟動文件站，瀏覽全部組件（`http://localhost:6006`） |
-| `npm run verify`          | 全部檢查：typecheck、lint、test、manifest、deps…    |
-| `npm run typecheck`       | 型別檢查                                            |
-| `npm run lint`            | ESLint（含無註釋規則與 `lint.json`）＋ html／yml    |
-| `npm test`                | lint 規則、check-usage、alias 一致性測試            |
-| `npm run build`           | 建置套件到 `packages/ui/dist`                       |
-| `npm run build-storybook` | 建置文件站靜態檔                                    |
-| `npm run manifest`        | 重新產生 Claude Code skill 的組件索引與 token       |
+| 指令                       | 用途                                                |
+| -------------------------- | --------------------------------------------------- |
+| `npm install`              | 安裝依賴                                            |
+| `npm run storybook`        | 啟動文件站，瀏覽全部組件（`http://localhost:6006`） |
+| `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…    |
+| `npm run typecheck`        | 型別檢查                                            |
+| `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml    |
+| `npm test`                 | lint 規則、check-usage、alias 一致性測試            |
+| `npm run build`            | 建置套件到 `packages/ui/dist`                       |
+| `npm run build-storybook`  | 建置文件站靜態檔                                    |
+| `npm run changeset`        | 新增待發佈變更                                      |
+| `npm run release`          | 建置並發佈到 npmjs（由 release workflow 執行）      |
+| `npm run check:deps`       | 確認套件未依賴 shadcn CLI                           |
+| `npm run check:shadcn-css` | 確認 shadcn-tailwind.css 與上游一致                 |
+| `npm run check:patterns`   | 驗證 patterns.md 的 tsx 範例                        |
+| `npm run manifest`         | 重新產生 Claude Code skill 的組件索引與 token       |
 
 ## 📏 規則
 
@@ -117,10 +136,10 @@ DESIGN.md                 # 設計規範
 
 專案 hook 設定在 [`.claude/settings.json`](./.claude/settings.json)。
 
-| Script                                                     | Event                                 | 用途                                                  |
-| ---------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------- |
-| [`lint-file.mjs`](./.claude/hooks/lint-file.mjs)           | PostToolUse（Edit／Write／MultiEdit） | 對改動檔跑 ESLint 或 html／yml 無註釋檢查，有錯就回報 |
-| [`verify-on-stop.mjs`](./.claude/hooks/verify-on-stop.mjs) | Stop                                  | 檔案有變動才跑 `npm run verify`，失敗就擋住結束       |
+| Script                                                     | Event                                 | 用途                                                            |
+| ---------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------- |
+| [`lint-file.mjs`](./.claude/hooks/lint-file.mjs)           | PostToolUse（Edit／Write／MultiEdit） | 對改動檔跑 ESLint 或 html／yml 無註釋檢查，有錯就回報           |
+| [`verify-on-stop.mjs`](./.claude/hooks/verify-on-stop.mjs) | Stop                                  | 檔案有變動才跑 `npm run verify`，失敗先擋住結束一次，之後只提示 |
 
 ## 🛠️ 維護
 

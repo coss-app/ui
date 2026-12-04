@@ -49,6 +49,16 @@ const RULES = [
     re: /from\s+["']@\/components\/ui\//,
     message: "組件一律從 @coss-app/ui/components/<名稱> 引用，不要引用或複製本地副本",
   },
+  {
+    id: "disable-zoom",
+    re: /user-scalable\s*=\s*(?:no|0)|maximum-scale\s*=\s*1(?:\.0)?(?![\d.])/,
+    message: "不停用縮放：移除 user-scalable=no、maximum-scale=1，見 references/ux-rules.md「5. 觸控與輸入」",
+  },
+  {
+    id: "positive-tabindex",
+    re: /\btabIndex\s*=\s*(?:\{\s*)?["']?[1-9]|\btabindex\s*=\s*["']?[1-9]/,
+    message: "tabindex 不用大於 0：順序靠 DOM 排列，見 references/ux-rules.md「13. 可及性」",
+  },
 ];
 
 const IGNORE = /coss-ui-ignore/;
