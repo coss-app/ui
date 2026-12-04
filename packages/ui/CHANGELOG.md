@@ -1,5 +1,11 @@
 # @coss-app/ui
 
+## 0.4.1
+
+### Patch Changes
+
+- 37af71c: switch、accordion、navigation-menu、toggle、sidebar rail 的 `transition-all` 改為列出實際變化的屬性；sheet 進出場曲線改為 ease-out
+
 ## 0.4.0
 
 ### Minor Changes
