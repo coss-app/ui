@@ -89,7 +89,7 @@ up-design/                # up-design 報告
 
 ## 📜 腳本
 
-| Script                            | Purpose                                          |
+| Script                            | 用途                                             |
 | --------------------------------- | ------------------------------------------------ |
 | `scripts/build-manifest.mjs`      | 產生 skill 索引，由 `npm run manifest` 呼叫      |
 | `scripts/check-no-comments.mjs`   | 無註釋檢查，由 `npm run lint` 呼叫               |
