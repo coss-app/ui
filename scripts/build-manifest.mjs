@@ -209,7 +209,8 @@ function collectTokens(css, tokenNotes) {
     if (name.startsWith("radius-")) push("圓角", name, `rounded-${name.slice(7)}`, value, "");
   }
   for (const [name, { value }] of theme) {
-    if (name.startsWith("shadow-")) push("陰影（只給浮層）", name, name, value, "");
+    if (name.startsWith("text-")) push("字級", name, name, value, "");
+    else if (name.startsWith("shadow-")) push("陰影（只給浮層）", name, name, value, "");
     else if (name.startsWith("ease-")) push("動畫曲線", name, name, value, "");
     else if (name.startsWith("animate-")) push("動畫", name, name, value, "");
   }

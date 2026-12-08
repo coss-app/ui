@@ -23,6 +23,11 @@ const transitionAll = [
   { selector: "TemplateElement[value.raw=/\\btransition-(all(?![\\w-])|\\[all[,_\\]])/]", message: "不用 transition-all，列出實際變化的屬性（transition-[background-color,box-shadow]）。" },
 ];
 
+const textSize13 = [
+  { selector: "Literal[value=/\\btext-\\[(13px|0\\.8125rem)\\]/]", message: "13px 字級用 text-13，不寫 text-[13px]／text-[0.8125rem]。" },
+  { selector: "TemplateElement[value.raw=/\\btext-\\[(13px|0\\.8125rem)\\]/]", message: "13px 字級用 text-13，不寫 text-[13px]／text-[0.8125rem]。" },
+];
+
 export default defineConfig([
   { ignores: ["**/storybook-static/**", "**/dist/**", "**/node_modules/**", "**/.cache/**"] },
   {
@@ -72,7 +77,7 @@ export default defineConfig([
   {
     files: ["packages/ui/src/**/*.{ts,tsx}"],
     rules: {
-      "no-restricted-syntax": ["error", asChild, ...fontWeight, ...transitionAll],
+      "no-restricted-syntax": ["error", asChild, ...fontWeight, ...transitionAll, ...textSize13],
       "no-restricted-imports": [
         "error",
         {

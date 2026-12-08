@@ -41,7 +41,7 @@ import { cn } from "@coss-app/ui/lib/utils";
 npx skills add coss-app/ui --skill coss-ui
 ```
 
-skill 內容由組件原始碼與 `globals.css` 產生（`npm run manifest`），見 [CLAUDE.md](./CLAUDE.md)。
+skill 內容由組件原始碼與 `globals.css` 產生（`npm run manifest`），維護規則見 [`claude-code-skill.md`](./.claude/rules/claude-code-skill.md)。
 
 ## 📝 使用須知
 
@@ -103,22 +103,22 @@ up-design/                # up-design 報告
 
 開發這個 repo 不需要 token，`npm install` 直接用 workspace 原始碼。
 
-| 指令                       | 用途                                                |
-| -------------------------- | --------------------------------------------------- |
-| `npm install`              | 安裝依賴                                            |
-| `npm run storybook`        | 啟動文件站，瀏覽全部組件（`http://localhost:6006`） |
-| `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…    |
-| `npm run typecheck`        | 型別檢查                                            |
-| `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml    |
+| 指令                       | 用途                                                        |
+| -------------------------- | ----------------------------------------------------------- |
+| `npm install`              | 安裝依賴                                                    |
+| `npm run storybook`        | 啟動文件站，瀏覽全部組件（`http://localhost:6006`）         |
+| `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…            |
+| `npm run typecheck`        | 型別檢查                                                    |
+| `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml            |
 | `npm test`                 | lint 規則、check-usage、hook、alias、組件文字與觸控底線測試 |
-| `npm run build`            | 建置套件到 `packages/ui/dist`                       |
-| `npm run build-storybook`  | 建置文件站靜態檔                                    |
-| `npm run changeset`        | 新增待發佈變更                                      |
-| `npm run release`          | 建置並發佈到 npmjs（由 release workflow 執行）      |
-| `npm run check:deps`       | 確認套件未依賴 shadcn CLI                           |
-| `npm run check:shadcn-css` | 確認 shadcn-tailwind.css 與上游一致                 |
-| `npm run check:patterns`   | 驗證 patterns.md 的 tsx 範例                        |
-| `npm run manifest`         | 重新產生 Claude Code skill 的組件索引與 token       |
+| `npm run build`            | 建置套件到 `packages/ui/dist`                               |
+| `npm run build-storybook`  | 建置文件站靜態檔                                            |
+| `npm run changeset`        | 新增待發佈變更                                              |
+| `npm run release`          | 建置並發佈到 npmjs（由 release workflow 執行）              |
+| `npm run check:deps`       | 確認套件未依賴 shadcn CLI                                   |
+| `npm run check:shadcn-css` | 確認 shadcn-tailwind.css 與上游一致                         |
+| `npm run check:patterns`   | 驗證 patterns.md 的 tsx 範例                                |
+| `npm run manifest`         | 重新產生 Claude Code skill 的組件索引與 token               |
 
 ## 📏 規則
 

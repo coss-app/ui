@@ -75,7 +75,7 @@ function Swatch({ token, version }: { token: Token; version: number }) {
         style={{ background: `var(${token.name})` }}
       />
       <div className="min-w-0">
-        <div className="truncate font-mono text-[13px] font-semibold">{token.name}</div>
+        <div className="truncate font-mono text-13 font-semibold">{token.name}</div>
         <div className="font-mono text-xs text-muted-foreground uppercase">{hex}</div>
         {token.comment && (
           <div className="truncate text-xs text-muted-foreground" title={token.comment}>

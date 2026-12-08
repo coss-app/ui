@@ -20,6 +20,7 @@ import pkg from "../../../../packages/ui/package.json";
 | `bg-red-500`、`text-gray-600` | 預設色票，改用語意 token（`bg-destructive`、`text-muted-foreground`） |
 | `text-[#333]`、`bg-[rgb(0,0,0)]` | 寫死的顏色，改用語意 token |
 | `p-[13px]` | 不在刻度上，改用 `p-3.25` |
+| `text-[13px]`、`text-[0.8125rem]` | 改用字級 token `text-13` |
 | 用變數拼出的 class，例如模板字串 `bg-` 加顏色變數 | 無法檢查，改成完整的 class 字串 |
 | `style={{ color: "red" }}` | 只會警告，改用 class 或 CSS 變數 |
 
