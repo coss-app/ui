@@ -1,5 +1,19 @@
 # @coss-app/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 91753b2: **預設外觀變動**：`Button` 內的圖示整體縮小一級，預設與 `lg` 由 20px 改 16px，`sm` 由 16px 改 14px，`xs` 由 14px 改 12px（`icon-*` 同步）。消費端若自己寫了 `size-*` 不受影響；要維持舊大小，在圖示加 `className="size-5"`。`Button` base 另外加了 `relative`，粗指標下以 `::before` 把點擊區撐到 44px（視覺不變；`ButtonGroup`、`Pagination`、`Calendar` 日期格除外）。
+- 91753b2: **預設版面與文字變動**：
+
+  - `DialogContent` 由 grid 改 flex 並加 `max-h-[calc(100dvh-2rem)]`：內容超長時標題與 footer 固定，內容區自行加 `min-h-0 overflow-y-auto` 捲動。若在 `DialogContent` 上寫了 `grid grid-cols-*`，請確認版面。
+  - `DialogFooter showCloseButton` 的「Close」改「關閉」；`CommandDialog` 預設標題與說明改中文（「指令面板」「搜尋要執行的指令」）；`Sidebar` 的標題與切換鈕、`Breadcrumb` 的 `aria-label`、`Carousel` 的 `aria-roledescription` 改中文。消費端的測試若用英文字串查元素，請更新。
+
+- 91753b2: **預設外觀變動**：`TabsList` 由置中改靠左，窄版可橫向捲動，`Tabs` 根節點加 `min-w-0`；消費端若寫了 `TabsList className="w-full"`，分頁籤原本置中，現在靠左，要置中請自行加 `justify-center`（並接受溢出時左側捲不到）。
+
+  另外：`Input`、`Textarea`、`NativeSelect` 補 `pointer-coarse:text-base`，iOS 聚焦不再放大頁面；`Skeleton` 預設 `aria-hidden`。
+
 ## 0.4.1
 
 ### Patch Changes
