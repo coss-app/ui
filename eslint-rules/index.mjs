@@ -78,11 +78,106 @@ const selectedUsesPrimary = {
   },
 };
 
+const jsxName = (element) => element.openingElement?.name?.name;
+
+const CLOSE_NAME = /^(Dialog|Sheet|Drawer|AlertDialog)(Close|Cancel)$/;
+const CLOSE_REQUIRED = {
+  AlertDialogContent: /^AlertDialogCancel$/,
+  DrawerContent: /^DrawerClose$/,
+  DialogContent: CLOSE_NAME,
+  SheetContent: CLOSE_NAME,
+};
+const EXTERNAL_SOURCE = /^[^.@~]|^@(?!\/)/;
+
+const collectJsx = (node, out) => {
+  if (!node || typeof node.type !== "string") return;
+  if (node.type === "JSXElement" || node.type === "JSXFragment") {
+    out.push(node);
+    return;
+  }
+  for (const key of Object.keys(node)) {
+    if (key === "parent") continue;
+    const value = node[key];
+    if (Array.isArray(value)) value.forEach((item) => collectJsx(item, out));
+    else if (value && typeof value.type === "string") collectJsx(value, out);
+  }
+};
+
+const isChildrenExpression = (expression) =>
+  (expression.type === "Identifier" && expression.name === "children") ||
+  (expression.type === "MemberExpression" && expression.property?.name === "children");
+
+const overlayClosePath = {
+  meta: {
+    type: "problem",
+    schema: [],
+    messages: {
+      missing: "{{name}} 內須有關閉路徑（{{need}}）。內容抽成共用組件時不受此限。",
+    },
+  },
+  create(context) {
+    const imported = new Map();
+    return {
+      ImportDeclaration(node) {
+        for (const specifier of node.specifiers) imported.set(specifier.local.name, String(node.source.value));
+      },
+      JSXElement(node) {
+        const name = jsxName(node);
+        const required = CLOSE_REQUIRED[name];
+        if (!required) return;
+        const hidesClose = node.openingElement.attributes.some(
+          (attr) => attr.type === "JSXAttribute" && attr.name.name === "showCloseButton" && attr.value?.expression?.value === false,
+        );
+        if ((name === "DialogContent" || name === "SheetContent") && !hidesClose) return;
+        let satisfied = false;
+        let opaque = false;
+        const visit = (child) => {
+          if (child.type === "JSXExpressionContainer") {
+            if (child.expression.type === "JSXEmptyExpression") return;
+            if (isChildrenExpression(child.expression)) {
+              opaque = true;
+              return;
+            }
+            const inner = [];
+            collectJsx(child.expression, inner);
+            inner.forEach(visit);
+            return;
+          }
+          if (child.type !== "JSXElement" && child.type !== "JSXFragment") return;
+          if (child.type === "JSXElement") {
+            const childName = jsxName(child);
+            if (childName && required.test(childName)) satisfied = true;
+            if (childName === "DialogFooter" && child.openingElement.attributes.some((attr) => attr.type === "JSXAttribute" && attr.name.name === "showCloseButton")) satisfied = true;
+            if (childName && /^[A-Z]/.test(childName)) {
+              const source = imported.get(childName);
+              if (source === undefined || !EXTERNAL_SOURCE.test(source)) opaque = true;
+            }
+            child.openingElement.attributes.forEach((attr) => {
+              if (attr.type === "JSXAttribute" && attr.value?.type === "JSXExpressionContainer") {
+                const inner = [];
+                collectJsx(attr.value.expression, inner);
+                inner.forEach(visit);
+              }
+            });
+          }
+          child.children.forEach(visit);
+        };
+        node.children.forEach(visit);
+        if (!satisfied && !opaque) {
+          const need = name === "AlertDialogContent" ? "AlertDialogCancel" : name === "DrawerContent" ? "DrawerClose" : "DialogClose／SheetClose 或 DialogFooter showCloseButton";
+          context.report({ node, messageId: "missing", data: { name, need } });
+        }
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "coss" },
   rules: {
     "no-comments": noComments,
     "menu-label-in-group": menuLabelInGroup,
     "selected-uses-primary": selectedUsesPrimary,
+    "overlay-close-path": overlayClosePath,
   },
 };

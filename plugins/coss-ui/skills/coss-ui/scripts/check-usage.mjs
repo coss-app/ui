@@ -59,6 +59,26 @@ const RULES = [
     re: /\btabIndex\s*=\s*(?:\{\s*)?["']?[1-9]|\btabindex\s*=\s*["']?[1-9]/,
     message: "tabindex 不用大於 0：順序靠 DOM 排列，見 references/ux-rules.md「13. 可及性」",
   },
+  {
+    id: "vague-button-label",
+    re: /<(?:Button|\w*Action|\w*Close|\w*Cancel)\b[^>]*>\s*(?:確定|OK)\s*</,
+    message: "按鈕寫「動詞＋受詞」（「刪除工單」「儲存變更」），不寫「確定」「OK」，見 references/ux-rules.md「彈窗結構」與「11. 文案」",
+  },
+];
+
+const FILE_RULES = [
+  {
+    id: "overlay-close-path",
+    open: /<AlertDialogContent\b/,
+    need: /AlertDialogCancel/,
+    message: "AlertDialog 須有 AlertDialogCancel（取消），見 references/ux-rules.md「彈窗結構」。內容抽到別的檔案時在該行加 coss-ui-ignore",
+  },
+  {
+    id: "overlay-close-path",
+    open: /<DrawerContent\b/,
+    need: /DrawerClose/,
+    message: "底部 Drawer 須有 DrawerClose（取消或關閉），見 references/ux-rules.md「彈窗結構」。內容抽到別的檔案時在該行加 coss-ui-ignore",
+  },
 ];
 
 const IGNORE = /coss-ui-ignore/;
@@ -92,6 +112,13 @@ for (const root of roots) {
   for (const file of walk(root)) {
     scanned++;
     const lines = fs.readFileSync(file, "utf8").split("\n");
+    const text = lines.join("\n");
+    lines.forEach((line, i) => {
+      if (IGNORE.test(line)) return;
+      for (const rule of FILE_RULES) {
+        if (rule.open.test(line) && !rule.need.test(text)) violations.push(`${path.relative(process.cwd(), file) || file}:${i + 1}  [${rule.id}] ${rule.message}\n    ${line.trim().slice(0, 140)}`);
+      }
+    });
     lines.forEach((line, i) => {
       if (IGNORE.test(line)) return;
       for (const rule of RULES) {

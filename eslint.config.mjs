@@ -63,7 +63,7 @@ export default defineConfig([
   },
   {
     files: ["apps/storybook/stories/**/*.tsx"],
-    rules: { "coss/menu-label-in-group": "error" },
+    rules: { "coss/menu-label-in-group": "error", "coss/overlay-close-path": "error" },
   },
   {
     files: ["packages/ui/src/components/**/*.tsx"],
