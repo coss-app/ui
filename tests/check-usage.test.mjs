@@ -30,6 +30,9 @@ describe("skill 的 check-usage.mjs", () => {
     ["disable-zoom", 'const viewport = "width=device-width, user-scalable=no";'],
     ["disable-zoom", "export const viewport = { maximumScale: 1, userScalable: false };"],
     ["positive-tabindex", "<div tabIndex={2} />"],
+    ["vague-button-label", "<Button>確定</Button>"],
+    ["overlay-close-path", "<AlertDialogContent><AlertDialogTitle>x</AlertDialogTitle></AlertDialogContent>"],
+    ["overlay-close-path", "<DrawerContent><DrawerTitle>x</DrawerTitle></DrawerContent>"],
   ];
 
   for (const [id, source] of cases) {
@@ -55,5 +58,22 @@ describe("skill 的 check-usage.mjs", () => {
     const file = path.join(dir, "ok-a11y.tsx");
     fs.writeFileSync(file, 'const a = <div tabIndex={0} />;\nconst b = <div tabIndex={-1} />;\nconst v = "width=device-width, maximum-scale=5";\n');
     assert.equal(run(file).status, 0);
+  });
+
+  it("放行有關閉路徑的彈窗、coss-ui-ignore 與具體按鈕文案", () => {
+    const file = path.join(dir, "ok-overlay.tsx");
+    fs.writeFileSync(
+      file,
+      [
+        "<AlertDialogContent><AlertDialogCancel>取消</AlertDialogCancel></AlertDialogContent>;",
+        "<DrawerContent><DrawerClose>取消</DrawerClose></DrawerContent>;",
+        "<Button>刪除工單</Button>;",
+        "",
+      ].join("\n"),
+    );
+    assert.equal(run(file).status, 0);
+    const ignored = path.join(dir, "ok-ignore.tsx");
+    fs.writeFileSync(ignored, "<DrawerContent><Shared /></DrawerContent>; coss-ui-ignore\n");
+    assert.equal(run(ignored).status, 0);
   });
 });

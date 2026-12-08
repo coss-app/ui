@@ -23,7 +23,7 @@ function PaginationContent({
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-1", className)}
+      className={cn("flex items-center gap-1 [&_[data-slot=pagination-link]]:pointer-coarse:before:hidden", className)}
       {...props}
     />
   )

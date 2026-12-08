@@ -35,14 +35,14 @@ function DeleteTicketDialog({
               <Trash2Icon />
             </AlertDialogMedia>
           )}
-          <AlertDialogTitle>確定要刪除工單 #1024？</AlertDialogTitle>
+          <AlertDialogTitle>刪除工單 #1024？</AlertDialogTitle>
           <AlertDialogDescription>
             刪除後無法復原，客戶的對話紀錄與附件也會一併移除。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>取消</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">刪除</AlertDialogAction>
+          <AlertDialogAction variant="destructive">刪除工單</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -87,7 +87,7 @@ export const Warning: Story = {
           </AlertDialogMedia>
           <AlertDialogTitle>客戶尚未回覆滿意度</AlertDialogTitle>
           <AlertDialogDescription>
-            現在結案將不會再寄送滿意度問卷，確定要直接結案嗎？
+            現在結案將不會再寄送滿意度問卷。
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

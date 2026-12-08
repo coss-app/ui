@@ -62,6 +62,31 @@ tester.run("coss/selected-uses-primary", coss.rules["selected-uses-primary"], {
   ],
 });
 
+tester.run("coss/overlay-close-path", coss.rules["overlay-close-path"], {
+  valid: [
+    "<AlertDialogContent><AlertDialogFooter><AlertDialogCancel>取消</AlertDialogCancel></AlertDialogFooter></AlertDialogContent>",
+    "<DrawerContent><DrawerFooter><DrawerClose>取消</DrawerClose></DrawerFooter></DrawerContent>",
+    "<DialogContent><DialogTitle>x</DialogTitle></DialogContent>",
+    "<DialogContent showCloseButton={false}><DialogFooter showCloseButton /></DialogContent>",
+    "<DialogContent showCloseButton={false}><DialogClose>取消</DialogClose></DialogContent>",
+    "<SheetContent showCloseButton={false}><SheetClose>關閉</SheetClose></SheetContent>",
+    "<DialogContent showCloseButton={false}><TicketForm variant=\"dialog\" /></DialogContent>",
+    "<DrawerContent>{children}</DrawerContent>",
+    "<DrawerContent>{items.map((i) => <DrawerClose key={i}>取消</DrawerClose>)}</DrawerContent>",
+    "<DrawerContent>{open && <DrawerFooter><DrawerClose>關閉</DrawerClose></DrawerFooter>}</DrawerContent>",
+    'import { Shared } from "./shared";\n<DrawerContent><Shared /></DrawerContent>',
+  ],
+  invalid: [
+    { code: 'import { AlertDialogTitle } from "@coss-app/ui/components/alert-dialog";\n<AlertDialogContent><AlertDialogTitle>x</AlertDialogTitle></AlertDialogContent>', errors: 1 },
+    { code: 'import { DrawerTitle } from "@coss-app/ui/components/drawer";\n<DrawerContent><DrawerTitle>x</DrawerTitle></DrawerContent>', errors: 1 },
+    { code: 'import { DialogTitle } from "@coss-app/ui/components/dialog";\n<DialogContent showCloseButton={false}><DialogTitle>x</DialogTitle></DialogContent>', errors: 1 },
+    { code: 'import { SheetTitle } from "@coss-app/ui/components/sheet";\n<SheetContent showCloseButton={false}><SheetTitle>x</SheetTitle></SheetContent>', errors: 1 },
+    { code: "<DrawerContent>{items.map((i) => <div key={i}>{i}</div>)}</DrawerContent>", errors: 1 },
+    { code: 'import { PlusIcon } from "lucide-react";\n<DrawerContent><PlusIcon /></DrawerContent>', errors: 1 },
+    { code: 'import { ToggleGroup } from "@coss-app/ui/components/toggle-group";\n<DrawerContent><ToggleGroup /></DrawerContent>', errors: 1 },
+  ],
+});
+
 describe("coss/no-comments（CSS）", () => {
   const eslint = new ESLint({
     overrideConfigFile: true,

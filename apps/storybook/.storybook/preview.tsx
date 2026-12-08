@@ -13,6 +13,19 @@ const viewports = {
   desktop: { name: "Desktop 1440", styles: { width: "1440px", height: "900px" }, type: "desktop" },
 } as const;
 
+if (typeof window !== "undefined") {
+  window.addEventListener(
+    "click",
+    (event) => {
+      const anchor = (event.target as Element | null)?.closest?.("a[href^='#']");
+      if (anchor && (anchor.closest(".docs-story") || !anchor.closest(".sbdocs-content"))) {
+        event.preventDefault();
+      }
+    },
+    true,
+  );
+}
+
 const preview: Preview = {
   tags: ["autodocs"],
   parameters: {
@@ -63,8 +76,8 @@ const preview: Preview = {
         <div
           className={
             context.viewMode === "docs"
-              ? "bg-background p-6 text-foreground"
-              : "min-h-screen bg-background p-6 text-foreground"
+              ? "bg-card p-6 text-foreground"
+              : "min-h-screen bg-card p-6 text-foreground"
           }
         >
           <Story />

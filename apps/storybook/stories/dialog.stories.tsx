@@ -49,7 +49,7 @@ export const Default: Story = {
         <TransferForm />
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>取消</DialogClose>
-          <Button>確認轉派</Button>
+          <Button>轉派工單</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -68,7 +68,7 @@ export const Open: Story = {
         <TransferForm />
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>取消</DialogClose>
-          <Button>確認轉派</Button>
+          <Button>轉派工單</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -96,12 +96,12 @@ export const LongContent: Story = {
   render: () => (
     <Dialog>
       <DialogTrigger render={<Button variant="secondary" />}>查看處理紀錄</DialogTrigger>
-      <DialogContent className="max-h-4/5 overflow-y-auto">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>處理紀錄</DialogTitle>
           <DialogDescription>工單 #1024「訂單未出貨」的完整處理歷程。</DialogDescription>
         </DialogHeader>
-        <ol className="grid gap-3">
+        <ol className="grid min-h-0 gap-3 overflow-y-auto overscroll-contain">
           {Array.from({ length: 12 }, (_, i) => (
             <li key={i} className="rounded-lg bg-muted p-3">
               <p className="font-semibold">2026/11/{String(i + 1).padStart(2, "0")} 10:{String(i * 4).padStart(2, "0")}</p>
@@ -109,6 +109,7 @@ export const LongContent: Story = {
             </li>
           ))}
         </ol>
+        <DialogFooter showCloseButton />
       </DialogContent>
     </Dialog>
   ),

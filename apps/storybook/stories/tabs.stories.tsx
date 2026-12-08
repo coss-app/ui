@@ -101,3 +101,23 @@ export const WithIcons: Story = {
     </Tabs>
   ),
 };
+
+const overflowTabs = ["全部", "待受理", "處理中", "等待客戶", "已轉派", "已逾期", "已結案", "已封存"];
+
+export const Overflow: Story = {
+  render: () => (
+    <div className="grid max-w-xs gap-8">
+      {(["default", "line"] as const).map((variant) => (
+        <Tabs key={variant} defaultValue={overflowTabs[0]}>
+          <TabsList variant={variant}>
+            {overflowTabs.map((label) => (
+              <TabsTrigger key={label} value={label}>
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      ))}
+    </div>
+  ),
+};

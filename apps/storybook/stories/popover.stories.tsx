@@ -39,7 +39,7 @@ function ReminderPopover({
           <Label htmlFor={`remind-${side}-${align}`}>提醒時間</Label>
           <Input id={`remind-${side}-${align}`} type="datetime-local" defaultValue="2026-11-05T10:00" />
         </div>
-        <Button size="sm">儲存</Button>
+        <Button size="sm">儲存提醒</Button>
       </PopoverContent>
     </Popover>
   );

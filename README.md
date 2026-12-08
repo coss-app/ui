@@ -110,7 +110,7 @@ up-design/                # up-design 報告
 | `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…    |
 | `npm run typecheck`        | 型別檢查                                            |
 | `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml    |
-| `npm test`                 | lint 規則、check-usage、hook、alias 一致性測試      |
+| `npm test`                 | lint 規則、check-usage、hook、alias、組件文字與觸控底線測試 |
 | `npm run build`            | 建置套件到 `packages/ui/dist`                       |
 | `npm run build-storybook`  | 建置文件站靜態檔                                    |
 | `npm run changeset`        | 新增待發佈變更                                      |
