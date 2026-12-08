@@ -164,6 +164,12 @@
 | --- | --- |
 | `animate-reveal` | `reveal 150ms var(--ease-out)` |
 
+## 字級
+
+| Utility | 值 |
+| --- | --- |
+| `text-13` | `0.8125rem` |
+
 ## 陰影（只給浮層）
 
 | Utility | 值 |

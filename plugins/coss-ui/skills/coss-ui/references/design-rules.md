@@ -56,9 +56,11 @@
 | 面板標題 | 18 / 600 | `text-lg font-semibold` |
 | 對話內文、空狀態說明 | 16 / 400 | `text-base` |
 | 一般內文、輸入、表格內容 | 14 / 400 | `text-sm` |
-| 標籤、表單 label、側欄分組標題 | 13 / 600 | `text-[13px] font-semibold` |
-| 中繼資料、訊息時間 | 13 / 400 | `text-[13px] text-muted-foreground` |
+| 標籤、表單 label、側欄分組標題 | 13 / 600 | `text-13 font-semibold` |
+| 中繼資料、訊息時間 | 13 / 400 | `text-13 text-muted-foreground` |
 | 表頭、時間戳記 | 12 / 400 | `text-xs text-placeholder` |
+
+13px 一律用 `text-13`，不寫 `text-[13px]`／`text-[0.8125rem]`（任意值會被 lint 擋）。舊碼遷移：`grep -rlE 'text-\[(13px|0\.8125rem)\]' src | xargs sed -i -E 's/text-\[(13px|0\.8125rem)\]/text-13/g'`。
 
 標題與大標用 `text-heading`（比內文深一階）。
 

@@ -30,7 +30,7 @@ function FieldLegend({
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
-        "mb-2 font-semibold text-foreground data-[variant=label]:text-[13px] data-[variant=legend]:text-base",
+        "mb-2 font-semibold text-foreground data-[variant=label]:text-13 data-[variant=legend]:text-base",
         className
       )}
       {...props}
