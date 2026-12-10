@@ -31,11 +31,10 @@ npm run build
 
 ## 這個 repo 用到的 token（維護者）
 
-| 名稱 | 用途 | 要新增嗎 |
-| --- | --- | --- |
-| `GITHUB_TOKEN` | Release workflow 打 tag、建 GitHub Release | 不用，GitHub Actions 自動產生 |
-| `CLOUDFLARE_API_TOKEN` | 部署文件站到 Cloudflare Pages | 不用，已設定在 repo secrets；過期或要更換時才更新 |
-| `CLOUDFLARE_ACCOUNT_ID` | 指定部署到哪個 Cloudflare 帳號 | 不用，已設定；換 Cloudflare 帳號時才更新 |
+| 名稱                   | 用途                                       | 要新增嗎                                          |
+| ---------------------- | ------------------------------------------ | ------------------------------------------------- |
+| `GITHUB_TOKEN`         | Release workflow 打 tag、建 GitHub Release | 不用，GitHub Actions 自動產生                     |
+| `CLOUDFLARE_API_TOKEN` | 部署文件站到 Cloudflare Pages              | 不用，已設定在 repo secrets；過期或要更換時才更新 |
 
 Cloudflare token 過期或要更換時：
 
@@ -44,7 +43,7 @@ Cloudflare token 過期或要更換時：
 3. GitHub：coss-app/ui → **Settings** → **Secrets and variables** → **Actions** → 點 `CLOUDFLARE_API_TOKEN` → **Update secret**，貼上新值。
 4. 到 Actions → **Docs** → **Run workflow** 部署一次，確認新 token 可用。
 
-Account ID 在 Cloudflare 後台 Workers & Pages 頁面右側可以看到。
+Account ID 只是帳號識別碼，不是機密，直接寫在 `.github/workflows/docs.yml` 的 `CLOUDFLARE_ACCOUNT_ID`；換 Cloudflare 帳號時改這裡。它在 Cloudflare 後台 Workers & Pages 頁面右側可以看到。
 
 ## 新增或更新 shadcn 組件
 
