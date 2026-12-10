@@ -114,11 +114,11 @@ export const States: Story = {
       <div className="flex flex-wrap items-center gap-3">
         <Button disabled>
           <Spinner data-icon="inline-start" />
-          寄送中
+          寄送中…
         </Button>
         <Button variant="outline" disabled>
           <Spinner data-icon="inline-start" />
-          驗證中
+          驗證中…
         </Button>
         <Button variant="neutral" aria-invalid>
           格式錯誤

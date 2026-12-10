@@ -40,7 +40,7 @@ export const InContext: Story = {
     <div className="flex flex-col items-start gap-4">
       <Button disabled>
         <Spinner data-icon="inline-start" />
-        寄送中
+        寄送中…
       </Button>
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner />

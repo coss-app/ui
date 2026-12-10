@@ -26,6 +26,7 @@ coss 公司通用組件庫：65 個 Base UI 組件＋ Tailwind v4 ＋一份 `glo
 11. **不停用縮放、不用正的 `tabindex`**：不寫 `user-scalable=no`、`maximum-scale=1`；`tabindex` 只用 0 或 -1。
 
 12. **彈窗要有關閉路徑**：`AlertDialog` 放 `AlertDialogCancel`、底部 `Drawer` 放 `DrawerClose`、關掉 ✕ 的 `Dialog`／`Sheet` 另放關閉或取消鈕；按鈕寫「動詞＋受詞」，不寫「確定」「OK」。見 [ux-rules.md](references/ux-rules.md)「彈窗結構」。
+13. **任何欄位都不擋貼上**：不寫 `onPaste` 加 `preventDefault`（WCAG 3.3.8，`check-usage` 會擋）。見 [ux-rules.md](references/ux-rules.md)「6. 表單行為」。
 
 ## 設計判斷
 

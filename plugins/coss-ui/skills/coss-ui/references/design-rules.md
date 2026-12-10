@@ -31,7 +31,7 @@
 | 刪除、結束等破壞性動作 | `variant="destructive"` |
 | 文字連結式動作 | `variant="link"` |
 
-- 載入中：`<Spinner data-icon="inline-start" />`＋進行式文字（「送出中」）；顯示時機見 [ux-rules.md](ux-rules.md)「9. 載入、回饋與錯誤狀態」。
+- 載入中：`<Spinner data-icon="inline-start" />`＋進行式文字（「送出中…」）；顯示時機見 [ux-rules.md](ux-rules.md)「9. 載入、回饋與錯誤狀態」。
 - 停用用 `disabled`，不自己改色（主要鈕換淡藍，其他半透明）。
 - 圖示用 `lucide-react`，不自訂尺寸；`data-icon="inline-start"` 放文字前、`"inline-end"` 放文字後。
 

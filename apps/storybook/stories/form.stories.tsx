@@ -128,7 +128,7 @@ function TicketForm({ validateOnMount = false }: { validateOnMount?: boolean }) 
         <div className="flex gap-3">
           <Button type="submit" disabled={submitting}>
             {submitting && <Spinner data-icon="inline-start" />}
-            {submitting ? "送出中" : "送出工單"}
+            {submitting ? "送出中…" : "送出工單"}
           </Button>
           <Button type="button" variant="ghost" onClick={() => form.reset()}>
             清除
