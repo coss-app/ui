@@ -1,5 +1,11 @@
 # @coss-app/ui
 
+## 0.6.1
+
+### Patch Changes
+
+- a81b2c2: SidebarMenuButton 在 isActive 時加上 aria-current="page"，輔助技術可辨識目前頁面
+
 ## 0.6.0
 
 ### Minor Changes
