@@ -10,15 +10,15 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 ## 它解決什麼問題
 
-| 沒有 skill 時 AI 常見的錯 | 有 skill 後 |
-| --- | --- |
-| 當成 Radix 版 shadcn，寫 `asChild`、`data-[state=open]` | 改用 Base UI 的 `render`、`data-open` |
-| 從 `@/components/ui/...` import，或把組件原始碼複製進專案 | 一律 `@coss-app/ui/components/<名稱>` |
-| 寫死色碼或用 `bg-green-500`、`text-gray-600` | 只用語意 token（`bg-primary`、`text-muted-foreground`），深色模式自動切換 |
-| 到處放主要色按鈕、用資訊藍表示選中 | 主色藍給主要動作、選中與目前位置，連結與提示才用資訊藍 |
-| 不知道 Dialog、Sheet、Drawer 或 Select、Combobox 該選哪個 | 有選型表，依情境決定 |
-| 手機上仍用置中 Dialog、浮動下拉，觸控目標太小、輸入框被 iOS 放大 | 手機一律底部 Drawer，粗指標下目標 ≥ 44px，照 UX 規則處理 |
-| 忘了 Select 要傳 `items`、選單的 `Label` 要放在 `Group` 內 | 規則寫在 skill 裡，寫之前就會讀到 |
+| 沒有 skill 時 AI 常見的錯                                        | 有 skill 後                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 當成 Radix 版 shadcn，寫 `asChild`、`data-[state=open]`          | 改用 Base UI 的 `render`、`data-open`                                     |
+| 從 `@/components/ui/...` import，或把組件原始碼複製進專案        | 一律 `@coss-app/ui/components/<名稱>`                                     |
+| 寫死色碼或用 `bg-green-500`、`text-gray-600`                     | 只用語意 token（`bg-primary`、`text-muted-foreground`），深色模式自動切換 |
+| 到處放主要色按鈕、用資訊藍表示選中                               | 主色藍給主要動作、選中與目前位置，連結與提示才用資訊藍                    |
+| 不知道 Dialog、Sheet、Drawer 或 Select、Combobox 該選哪個        | 有選型表，依情境決定                                                      |
+| 手機上仍用置中 Dialog、浮動下拉，觸控目標太小、輸入框被 iOS 放大 | 手機一律底部 Drawer，粗指標下目標 ≥ 44px，照 UX 規則處理                  |
+| 忘了 Select 要傳 `items`、選單的 `Label` 要放在 `Group` 內       | 規則寫在 skill 裡，寫之前就會讀到                                         |
 
 ## 安裝
 
@@ -71,16 +71,16 @@ npx skills add coss-app/ui --skill coss-ui
 
 AI 會依需求只讀需要的那份：
 
-| 檔案 | 內容 |
-| --- | --- |
-| `SKILL.md` | 10 條硬規則（import 路徑、`render`、token、按鈕與圖示…）與設計判斷，每次都會讀 |
-| `components.md` | 全部組件的用途、import 寫法、variant 清單與文件連結（自動產生） |
-| `decision-guide.md` | 選型：彈窗、下拉選擇、表單、回饋、導覽、內容容器、對話 |
-| `tokens.md` | 色彩、圓角、陰影的 token 名稱與淺色／深色值（自動產生） |
-| `design-rules.md` | 顏色配對、按鈕用法、表單、字級、間距 |
-| `ux-rules.md` | UX 規則：手機浮層一律 Drawer、短彈窗或長表單、資料呈現、觸控與輸入法、表單行為、手勢、safe area 與軟鍵盤、載入回饋與錯誤狀態、連結與快捷鍵、頭像選單、文案、動態、可及性（同 <a href="/?path=/docs/使用手冊-ux-規則--docs" target="_top">UX 規則</a>） |
-| `patterns.md` | 可直接套用的範本：建立工單表單、工單列表、客服對話、後台外框（側欄＋頭像選單）、非同步回饋 |
-| `setup.md` | 新專案安裝、字體、深色模式、舊專案遷移 |
+| 檔案                | 內容                                                                                                                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SKILL.md`          | 硬規則（import 路徑、`render`、token、按鈕與圖示、彈窗關閉路徑…）與設計判斷，每次都會讀                                                                                                                                                                |
+| `components.md`     | 全部組件的用途、import 寫法、variant 清單與文件連結（自動產生）                                                                                                                                                                                        |
+| `decision-guide.md` | 選型：彈窗、下拉選擇、表單、回饋、導覽、內容容器、對話                                                                                                                                                                                                 |
+| `tokens.md`         | 色彩、圓角、陰影的 token 名稱與淺色／深色值（自動產生）                                                                                                                                                                                                |
+| `design-rules.md`   | 顏色配對、按鈕用法、表單、字級、間距                                                                                                                                                                                                                   |
+| `ux-rules.md`       | UX 規則：手機浮層一律 Drawer、短彈窗或長表單、資料呈現、觸控與輸入法、表單行為、手勢、safe area 與軟鍵盤、載入回饋與錯誤狀態、連結與快捷鍵、頭像選單、文案、動態、可及性（同 <a href="/?path=/docs/使用手冊-ux-規則--docs" target="_top">UX 規則</a>） |
+| `patterns.md`       | 可直接套用的範本：建立工單表單、工單列表、客服對話、後台外框（側欄＋頭像選單）、非同步回饋                                                                                                                                                             |
+| `setup.md`          | 新專案安裝、字體、深色模式、舊專案遷移                                                                                                                                                                                                                 |
 
 需要精確的 props 與型別時，AI 會讀專案裡的 `node_modules/@coss-app/ui/dist/components/ui/<名稱>.d.ts`。它一定對得上你安裝的版本。
 
@@ -88,13 +88,17 @@ AI 會依需求只讀需要的那份：
 
 skill 附一支檢查腳本 `check-usage.mjs`，AI 寫完程式後會用它掃描。它抓型別檢查抓不到的寫法：
 
-| 抓什麼 | 應該改成 |
-| --- | --- |
-| 寫死的 HEX、Tailwind 任意色值（`bg-[#316def]`） | 語意 token class |
-| 預設色票（`gray-600`、`green-500`）、純黑 | 語意 token class |
-| `font-bold` | 標題與按鈕用 `font-semibold`，內文用預設 |
-| `asChild`、`data-[state=…]` | `render`、`data-open` 等 |
-| 本地的 `@/components/ui/` import | `@coss-app/ui/components/<名稱>` |
+| 抓什麼                                                                   | 應該改成                                 |
+| ------------------------------------------------------------------------ | ---------------------------------------- |
+| 寫死的 HEX、Tailwind 任意色值（`bg-[#316def]`）                          | 語意 token class                         |
+| 預設色票（`gray-600`、`green-500`）、純黑                                | 語意 token class                         |
+| `font-bold`                                                              | 標題與按鈕用 `font-semibold`，內文用預設 |
+| `asChild`、`data-[state=…]`                                              | `render`、`data-open` 等                 |
+| 本地的 `@/components/ui/` import                                         | `@coss-app/ui/components/<名稱>`         |
+| `user-scalable=no`、`maximum-scale=1`                                    | 移除，不停用縮放                         |
+| 大於 0 的 `tabindex`                                                     | 靠 DOM 順序，只用 0 或 -1                |
+| 按鈕寫「確定」「OK」                                                     | 「動詞＋受詞」（「刪除工單」）           |
+| `AlertDialog` 沒有 `AlertDialogCancel`、底部 `Drawer` 沒有 `DrawerClose` | 補上取消或關閉鈕                         |
 
 你也可以直接請 AI 檢查：「用 coss-ui 的 check-usage 檢查 `src`」。刻意例外的那一行，放上註解文字 `coss-ui-ignore` 就會略過。
 
@@ -118,12 +122,12 @@ skill 內容跟著 `coss-app/ui` 的 main 更新，但**不會自動套用**。�
 
 ## 疑難排解
 
-| 狀況 | 怎麼辦 |
-| --- | --- |
-| `/plugin marketplace add` 失敗 | 確認網路連得上 github.com，並再執行一次。仍失敗時，用 `git ls-remote https://github.com/coss-app/ui.git` 看是否印出 commit hash |
-| 裝好了，AI 卻沒照規則寫 | 用 `/plugin` 確認 `coss-ui` 已啟用；提示語裡明說「用 coss UI」；確認專案的 `package.json` 有 `@coss-app/ui` |
-| AI 提到的組件，專案裡 import 不到 | 專案的 `@coss-app/ui` 版本比 skill 舊，升級套件 |
-| AI 提到的組件清單比文件站少或多 | 更新 skill（見「更新」） |
+| 狀況                              | 怎麼辦                                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `/plugin marketplace add` 失敗    | 確認網路連得上 github.com，並再執行一次。仍失敗時，用 `git ls-remote https://github.com/coss-app/ui.git` 看是否印出 commit hash |
+| 裝好了，AI 卻沒照規則寫           | 用 `/plugin` 確認 `coss-ui` 已啟用；提示語裡明說「用 coss UI」；確認專案的 `package.json` 有 `@coss-app/ui`                     |
+| AI 提到的組件，專案裡 import 不到 | 專案的 `@coss-app/ui` 版本比 skill 舊，升級套件                                                                                 |
+| AI 提到的組件清單比文件站少或多   | 更新 skill（見「更新」）                                                                                                        |
 
 ## 給維護者
 
