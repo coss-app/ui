@@ -60,6 +60,11 @@ const RULES = [
     message: "tabindex 不用大於 0：順序靠 DOM 排列，見 references/ux-rules.md「13. 可及性」",
   },
   {
+    id: "prevent-paste",
+    re: /onPaste\s*=\s*\{[^}]*preventDefault|onpaste\s*=\s*["'][^"']*return\s+false/i,
+    message: "任何欄位都不擋貼上（WCAG 3.3.8）：移除 onPaste 的 preventDefault，見 references/ux-rules.md「6. 表單行為」",
+  },
+  {
     id: "vague-button-label",
     re: /<(?:Button|\w*Action|\w*Close|\w*Cancel)\b[^>]*>\s*(?:確定|OK)\s*</,
     message: "按鈕寫「動詞＋受詞」（「刪除工單」「儲存變更」），不寫「確定」「OK」，見 references/ux-rules.md「彈窗結構」與「11. 文案」",
