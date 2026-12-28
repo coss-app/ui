@@ -409,7 +409,7 @@ export function TicketList({ tickets }: { tickets: Ticket[] }) {
 }
 ```
 
-手機（< 768）改成卡片列表：同一份資料 `md:hidden` 渲染 `Item`（標題＋Badge＋兩行次要資訊），`Table` 用 `hidden md:table`；篩選收進 `Drawer`。
+手機（< 768）改成卡片列表：同一份資料 `md:hidden` 渲染 `Item`（標題＋Badge＋兩行次要資訊），`Table` 用 `hidden md:table`；篩選收進 `Drawer`。需要排序、分頁或勾選時直接用 `DataTable`，已內建手機卡片。
 
 ## 3. 客服對話：訊息串＋輸入區
 
