@@ -42,7 +42,7 @@
 | 前後有圖示、文字或按鈕（搜尋框、金額、單位） | `InputGroup`＋`InputGroupInput`＋`InputGroupAddon`                                   |
 | 多行文字                                     | `Textarea`（要前後綴用 `InputGroupTextarea`）                                        |
 | 驗證碼                                       | `InputOTP`                                                                           |
-| 日期                                         | `Popover`＋`Calendar`（手機 `Drawer`）                                               |
+| 日期                                         | `DatePicker`（含手動輸入、西元／民國，手機自動換 `Drawer`）；區間用 `Popover`＋`Calendar` |
 | 單一布林、按送出才生效                       | `Checkbox`                                                                           |
 | 單一布林、切換立即生效（啟用通知）           | `Switch`                                                                             |
 | 多選一且要全部看得到                         | `RadioGroup`（> 6–7 個改 `Select`）                                                  |

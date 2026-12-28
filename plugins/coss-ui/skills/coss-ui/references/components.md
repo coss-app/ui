@@ -2,11 +2,11 @@
 
 # coss UI 組件索引
 
-對應 `@coss-app/ui` **0.6.1**，共 65 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
+對應 `@coss-app/ui` **0.6.1**，共 66 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
 
 引用一律走 `@coss-app/ui/components/<檔名>`；以下 import 為可直接複製的完整匯出清單，只留用到的名稱。
 
-## Inputs（20）
+## Inputs（21）
 
 ### Button · `button`
 
@@ -83,6 +83,16 @@ import {
 ```
 
 [文件](https://ui.coss.com.tw/?path=/docs/inputs-combobox--docs)
+
+### DatePicker · `date-picker`
+
+日期欄位：可直接輸入或從月曆選，calendar 切換西元／民國顯示，值固定是西元 yyyy-MM-dd；手機自動改用底部 Drawer。只標示錯誤狀態，訊息用 lib/date-text 的 getDateError 取得、由表單顯示。
+
+```tsx
+import { DatePicker } from "@coss-app/ui/components/date-picker";
+```
+
+[文件](https://ui.coss.com.tw/?path=/docs/inputs-datepicker--docs)
 
 ### Field · `field`
 
