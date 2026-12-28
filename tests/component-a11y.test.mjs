@@ -27,6 +27,10 @@ describe("組件觸控與可及性底線", () => {
     }
   });
 
+  it("calendar.tsx 的日期格把 ref 接到按鈕，方向鍵才能移動焦點", () => {
+    assert.match(read("calendar.tsx"), /<Button\s+ref=\{ref\}/);
+  });
+
   it("skeleton.tsx 預設 aria-hidden", () => {
     assert.match(read("skeleton.tsx"), /aria-hidden="true"/);
   });
