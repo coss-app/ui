@@ -1,5 +1,16 @@
 # @coss-app/ui
 
+## 0.7.0
+
+### Minor Changes
+
+- b4d8bf7: 新增 `DataTable`（以 TanStack Table 9 為底）：排序、分頁、勾選、欄位顯示設定、合計列、載入骨架與空狀態，手機自動改成卡片列表。預設在前端排序分頁，`manual` 改由後端處理。
+- 5f4dba6: 新增 `DatePicker`：可直接輸入或從月曆選日期，`calendar="ad" | "roc"` 切換西元／民國顯示與輸入，值固定是西元 `yyyy-MM-dd`；支援 `min`、`max`，手機自動改用底部 Drawer。另提供 `@coss-app/ui/lib/date-text`（日期文字解析、格式化與 `getDateError` 檢查）。錯誤訊息由表單顯示，元件只標示錯誤狀態。
+
+### Patch Changes
+
+- 5f4dba6: 修正 `Calendar`：方向鍵可以移動日期（日期格的 ref 先前沒有接到按鈕）；每列第一天或最後一天選中時，兩側圓角一致。
+
 ## 0.6.1
 
 ### Patch Changes
