@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { formatDateText, parseDateText, parseIsoDate, toIsoDate } from "../packages/ui/src/lib/date-text.ts";
+import { formatDateText, getDateError, parseDateText, parseIsoDate, toIsoDate } from "../packages/ui/src/lib/date-text.ts";
 
 const parse = (text, calendar) => {
   const date = parseDateText(text, calendar);
@@ -42,6 +42,16 @@ describe("日期文字", () => {
   it("民國前的日期以西元顯示，且能再讀回", () => {
     assert.equal(formatDateText("1911-12-31", "roc"), "1911/12/31");
     assert.equal(parse("1911/12/31", "roc"), "1911-12-31");
+  });
+
+  it("檢查日期並回傳錯誤訊息", () => {
+    const limits = { calendar: "roc", min: "2026-12-01", max: "2026-12-31" };
+    assert.equal(getDateError("", limits), undefined);
+    assert.equal(getDateError("2026-12-31", limits), undefined);
+    assert.equal(getDateError("1150230", limits), "日期不正確，請輸入如 115/12/28");
+    assert.equal(getDateError("2026-11-30", limits), "不可早於 115/12/01");
+    assert.equal(getDateError("2027-01-01", limits), "不可晚於 115/12/31");
+    assert.equal(getDateError("abc"), "日期不正確，請輸入如 2026/12/28");
   });
 
   it("不是有效日期的值原樣顯示", () => {

@@ -86,7 +86,7 @@ import {
 
 ### DatePicker · `date-picker`
 
-日期欄位：可直接輸入或從月曆選，calendar 切換西元／民國顯示，值固定是西元 yyyy-MM-dd；手機自動改用底部 Drawer。
+日期欄位：可直接輸入或從月曆選，calendar 切換西元／民國顯示，值固定是西元 yyyy-MM-dd；手機自動改用底部 Drawer。只標示錯誤狀態，訊息用 lib/date-text 的 getDateError 取得、由表單顯示。
 
 ```tsx
 import { DatePicker } from "@coss-app/ui/components/date-picker";

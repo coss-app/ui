@@ -1,7 +1,13 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Button } from "@coss-app/ui/components/button";
 import { DatePicker } from "@coss-app/ui/components/date-picker";
 import { Field, FieldDescription, FieldLabel } from "@coss-app/ui/components/field";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@coss-app/ui/components/form";
+import { getDateError } from "@coss-app/ui/lib/date-text";
 
 const meta = {
   title: "Inputs/DatePicker",
@@ -54,7 +60,7 @@ export const Roc: Story = {
 export const MinMax: Story = {
   parameters: {
     docs: {
-      description: { story: "`min`、`max` 用 `yyyy-MM-dd`；月曆停用範圍外的日期，手動輸入超出範圍時顯示錯誤。" },
+      description: { story: "`min`、`max` 用 `yyyy-MM-dd`；月曆停用範圍外的日期，手動輸入超出範圍時標示錯誤。" },
     },
   },
   render: () => (
@@ -66,16 +72,53 @@ export const MinMax: Story = {
   ),
 };
 
-export const Invalid: Story = {
+const dueLimits = { calendar: "roc", min: "2026-12-01" } as const;
+const dueSchema = z.object({
+  due: z
+    .string()
+    .min(1, "請輸入到期日")
+    .superRefine((value, context) => {
+      const message = getDateError(value, dueLimits);
+      if (message) context.addIssue({ code: "custom", message });
+    }),
+});
+
+function DueForm() {
+  const [saved, setSaved] = React.useState("");
+  const form = useForm({ resolver: zodResolver(dueSchema), defaultValues: { due: "" } });
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(({ due }) => setSaved(due))} className="flex max-w-60 flex-col gap-4">
+        <FormField
+          control={form.control}
+          name="due"
+          render={({ field: { onChange, ...field } }) => (
+            <FormItem>
+              <FormLabel>到期日</FormLabel>
+              <FormControl>
+                <DatePicker {...dueLimits} {...field} onValueChange={onChange} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit">儲存</Button>
+        {saved && <p className="text-sm text-muted-foreground">已儲存：{saved}</p>}
+      </form>
+    </Form>
+  );
+}
+
+export const WithForm: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          "離開欄位或按 Enter 時檢查。無法辨識的文字會原樣傳給 `onValueChange` 並顯示錯誤，不會變成空值；表單仍要自行驗證格式與範圍。",
+          "元件只標示錯誤狀態，錯誤訊息由表單顯示。無法辨識的文字會原樣傳給 `onValueChange`，不會變成空值；用 `@coss-app/ui/lib/date-text` 的 `getDateError` 檢查格式與範圍並取得訊息。",
       },
     },
   },
-  render: () => <DatePicker aria-label="到期日" calendar="roc" defaultValue="1150230" className="max-w-60" />,
+  render: () => <DueForm />,
 };
 
 export const States: Story = {

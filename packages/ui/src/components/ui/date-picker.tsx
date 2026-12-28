@@ -6,6 +6,7 @@ import { zhTW } from "react-day-picker/locale"
 import {
   formatDateText,
   formatYear,
+  getDateError,
   parseDateText,
   parseIsoDate,
   toIsoDate,
@@ -38,7 +39,7 @@ import {
 
 type DatePickerProps = Omit<
   React.ComponentProps<typeof InputGroupInput>,
-  "value" | "defaultValue" | "type" | "min" | "max"
+  "value" | "defaultValue" | "onChange" | "type" | "min" | "max"
 > & {
   value?: string | null
   defaultValue?: string
@@ -46,21 +47,6 @@ type DatePickerProps = Omit<
   calendar?: DateCalendar
   min?: string
   max?: string
-}
-
-function getDateError(
-  value: string,
-  calendar: DateCalendar,
-  min?: string,
-  max?: string
-) {
-  if (!value) return undefined
-  if (!parseIsoDate(value)) {
-    return `日期不正確，請輸入如 ${formatDateText("2026-12-28", calendar)}`
-  }
-  if (min && value < min) return `不可早於 ${formatDateText(min, calendar)}`
-  if (max && value > max) return `不可晚於 ${formatDateText(max, calendar)}`
-  return undefined
 }
 
 function getMonthRange(
@@ -92,9 +78,7 @@ function DatePicker({
   readOnly,
   required,
   onBlur,
-  onChange,
   onKeyDown,
-  "aria-describedby": describedBy,
   "aria-invalid": ariaInvalid,
   ...props
 }: DatePickerProps) {
@@ -102,18 +86,13 @@ function DatePicker({
   const [draft, setDraft] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState(false)
   const isMobile = useIsMobile()
-  const errorId = React.useId()
-  const groupRef = React.useRef<HTMLDivElement>(null)
   const panelRef = React.useRef<HTMLDivElement>(null)
 
   const value = valueProp === undefined ? innerValue : (valueProp ?? "")
-  const error = getDateError(value, calendar, min, max)
+  const limits = { calendar, min, max }
+  const invalid = Boolean(getDateError(value, limits))
   const selected = parseIsoDate(value)
   const locked = disabled || readOnly
-
-  React.useEffect(() => {
-    groupRef.current?.querySelector("input")?.setCustomValidity(error ?? "")
-  }, [error])
 
   function emit(next: string) {
     setDraft(null)
@@ -124,9 +103,7 @@ function DatePicker({
 
   function commit(text: string) {
     const date = parseDateText(text, calendar)
-    const next = date ? toIsoDate(date) : text.trim()
-    emit(next)
-    return getDateError(next, calendar, min, max)
+    emit(date ? toIsoDate(date) : text.trim())
   }
 
   function pick(next: string) {
@@ -160,7 +137,7 @@ function DatePicker({
       defaultMonth={selected}
       onSelect={(date) => pick(date ? toIsoDate(date) : value)}
       disabled={(date) =>
-        Boolean(getDateError(toIsoDate(date), calendar, min, max))
+        Boolean(getDateError(toIsoDate(date), limits))
       }
       className={cn("p-0", isMobile && "mx-auto [--cell-size:--spacing(11)]")}
       formatters={{
@@ -198,7 +175,7 @@ function DatePicker({
         variant="ghost"
         size="sm"
         className="text-primary"
-        disabled={Boolean(getDateError(today, calendar, min, max))}
+        disabled={Boolean(getDateError(today, limits))}
         onClick={() => pick(today)}
       >
         今天
@@ -208,7 +185,7 @@ function DatePicker({
 
   return (
     <div data-slot="date-picker" className={cn("w-full min-w-0", className)}>
-      <InputGroup ref={groupRef}>
+      <InputGroup>
         <InputGroupInput
           inputMode="numeric"
           autoComplete="off"
@@ -218,13 +195,8 @@ function DatePicker({
           disabled={disabled}
           readOnly={readOnly}
           required={required}
-          aria-invalid={error ? true : ariaInvalid}
-          aria-describedby={
-            [describedBy, error && errorId].filter(Boolean).join(" ") ||
-            undefined
-          }
+          aria-invalid={invalid || ariaInvalid}
           onChange={(event) => {
-            onChange?.(event)
             setDraft(event.target.value)
           }}
           onBlur={(event) => {
@@ -242,10 +214,9 @@ function DatePicker({
             if (
               event.key === "Enter" &&
               !event.nativeEvent.isComposing &&
-              draft !== null &&
-              commit(draft)
+              draft !== null
             ) {
-              event.preventDefault()
+              commit(draft)
             }
           }}
         />
@@ -287,16 +258,6 @@ function DatePicker({
       </InputGroup>
       {name && (
         <input type="hidden" name={name} value={value} disabled={disabled} />
-      )}
-      {error && (
-        <p
-          id={errorId}
-          role="alert"
-          data-slot="date-picker-error"
-          className="mt-1 text-sm font-semibold text-destructive"
-        >
-          {error}
-        </p>
       )}
     </div>
   )

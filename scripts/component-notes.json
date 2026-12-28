@@ -20,7 +20,7 @@
   "combobox": "可輸入搜尋的下拉選單，支援多選晶片；選項很多或需要搜尋時用，取代 Select。",
   "command": "命令面板／搜尋清單（cmdk），可用 CommandDialog 做全域搜尋。",
   "context-menu": "右鍵選單；列表列、訊息的快速動作。",
-  "date-picker": "日期欄位：可直接輸入或從月曆選，calendar 切換西元／民國顯示，值固定是西元 yyyy-MM-dd；手機自動改用底部 Drawer。",
+  "date-picker": "日期欄位：可直接輸入或從月曆選，calendar 切換西元／民國顯示，值固定是西元 yyyy-MM-dd；手機自動改用底部 Drawer。只標示錯誤狀態，訊息用 lib/date-text 的 getDateError 取得、由表單顯示。",
   "dialog": "置中對話框，可含表單（轉派、編輯）；一般任務用，需強制確認用 AlertDialog。",
   "direction": "設定 LTR／RTL 方向的 Provider 與 hook（useDirection）。",
   "drawer": "可手勢拖曳關閉的底部／側邊抽屜，行動裝置優先；桌面側欄面板用 Sheet。",

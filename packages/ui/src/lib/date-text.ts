@@ -70,3 +70,20 @@ export function parseDateText(text: string, calendar: DateCalendar = "ad") {
     Number(match[3])
   )
 }
+
+export function getDateError(
+  value: string | null | undefined,
+  {
+    calendar = "ad",
+    min,
+    max,
+  }: { calendar?: DateCalendar; min?: string; max?: string } = {}
+) {
+  if (!value) return undefined
+  if (!parseIsoDate(value)) {
+    return `日期不正確，請輸入如 ${formatDateText("2026-12-28", calendar)}`
+  }
+  if (min && value < min) return `不可早於 ${formatDateText(min, calendar)}`
+  if (max && value > max) return `不可晚於 ${formatDateText(max, calendar)}`
+  return undefined
+}
