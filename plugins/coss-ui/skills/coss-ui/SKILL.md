@@ -5,7 +5,7 @@ description: 在 React 專案使用 coss 公司組件庫 @coss-app/ui（Base UI 
 
 # coss UI（`@coss-app/ui`）
 
-coss 公司通用組件庫：66 個 Base UI 組件＋ Tailwind v4 ＋一份 `globals.css` token。文件站（範例與 props）：https://ui.coss.com.tw
+coss 公司通用組件庫：67 個 Base UI 組件＋ Tailwind v4 ＋一份 `globals.css` token。文件站（範例與 props）：https://ui.coss.com.tw
 
 這不是 Radix 版 shadcn。憑 shadcn 的記憶寫會出錯，先照下列規則。
 

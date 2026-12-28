@@ -2,7 +2,7 @@
 
 # coss UI 組件索引
 
-對應 `@coss-app/ui` **0.6.1**，共 66 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
+對應 `@coss-app/ui` **0.6.1**，共 67 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
 
 引用一律走 `@coss-app/ui/components/<檔名>`；以下 import 為可直接複製的完整匯出清單，只留用到的名稱。
 
@@ -696,7 +696,7 @@ import {
 
 [文件](https://ui.coss.com.tw/?path=/docs/navigation-tabs--docs)
 
-## Data Display（13）
+## Data Display（14）
 
 ### AspectRatio · `aspect-ratio`
 
@@ -811,6 +811,16 @@ import {
 `codeBlockLineVariants` — variant：**default** · added · removed · highlighted（粗體為預設）
 
 [文件](https://ui.coss.com.tw/?path=/docs/data-display-codeblock--docs)
+
+### DataTable · `data-table`
+
+資料表：排序、分頁、勾選、欄位顯示設定、合計列、載入與空狀態，手機自動改卡片；欄位用 DataTableColumn 定義，後端分頁設 manual 並傳 rowCount。
+
+```tsx
+import { DataTable } from "@coss-app/ui/components/data-table";
+```
+
+[文件](https://ui.coss.com.tw/?path=/docs/data-display-datatable--docs)
 
 ### Empty · `empty`
 
