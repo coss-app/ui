@@ -174,7 +174,7 @@ function DatePicker({
         type="button"
         variant="ghost"
         size="sm"
-        className="text-primary"
+        className="text-primary dark:text-primary-muted-foreground"
         disabled={Boolean(getDateError(today, limits))}
         onClick={() => pick(today)}
       >
