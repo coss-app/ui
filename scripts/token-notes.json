@@ -54,7 +54,7 @@
     "note": "grey 60：次要文字"
   },
   "placeholder": {
-    "note": "grey 50"
+    "note": "灰藍：placeholder、表頭、次要圖示"
   },
   "accent": {
     "note": "hover 底"
@@ -72,7 +72,7 @@
     "note": "珊瑚霧：錯誤淡底"
   },
   "err-text": {
-    "note": "欄位錯誤文字：FieldError 固定用此色"
+    "note": "欄位錯誤文字：FieldError 固定用此色，FormMessage、FormLabel、QuestionnaireError 預設用此色"
   },
   "success-foreground": {
     "note": "成功標籤字（綠，獨立於 primary）"

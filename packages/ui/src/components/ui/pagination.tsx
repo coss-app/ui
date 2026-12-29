@@ -64,7 +64,7 @@ function PaginationLink({
 }
 
 const paginationArrowClass =
-  "bg-card text-muted-foreground hover:bg-muted aria-disabled:pointer-events-none aria-disabled:text-placeholder"
+  "bg-card text-muted-foreground hover:bg-muted aria-disabled:pointer-events-none aria-disabled:text-placeholder aria-disabled:opacity-50"
 
 function PaginationPrevious({
   className,
