@@ -1,14 +1,18 @@
 name: Docs
 on:
   pull_request:
-  push:
-    branches: [main]
-    paths:
+    paths: &docs-paths
       - "apps/storybook/**"
       - "packages/ui/**"
       - "scripts/parse-exports.*"
+      - "scripts/token-notes.json"
+      - "package.json"
       - "package-lock.json"
+      - ".nvmrc"
       - ".github/workflows/docs.yml"
+  push:
+    branches: [main]
+    paths: *docs-paths
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,25 +23,35 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       CLOUDFLARE_ACCOUNT_ID: 7b5b0c3a0faaf9b4583a1d254a718d7a
+      WRANGLER_VERSION: 4.177.0
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - name: npm 下載快取
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-docs-${{ runner.os }}-${{ env.WRANGLER_VERSION }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-docs-${{ runner.os }}-
+      - run: npm ci --prefer-offline
       - run: npm run build-storybook
+      - name: 安裝 wrangler
+        if: env.HAS_CF == 'true'
+        run: npm install -g "wrangler@$WRANGLER_VERSION" --prefer-offline
       - name: 部署到 Cloudflare Pages
         id: deploy
         if: env.HAS_CF == 'true'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          preCommands: npx wrangler pages project create coss-ui --production-branch main || true
+          wranglerVersion: ${{ env.WRANGLER_VERSION }}
           command: >-
             pages deploy apps/storybook/storybook-static
             --project-name coss-ui

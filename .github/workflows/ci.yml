@@ -3,15 +3,32 @@ on:
   pull_request:
   push:
     branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 jobs:
   ci:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      - name: npm 下載快取
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-ci-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-ci-${{ runner.os }}-
+      - name: tsc 增量快取
+        uses: actions/cache@v6
+        with:
+          path: .cache
+          key: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - run: npm ci --prefer-offline
       - run: npm run build
       - run: npm run verify
