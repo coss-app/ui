@@ -40,18 +40,11 @@
   --warning: #c65300;
   --warning-muted: #fff4ec;
   --warning-bright: #ff8227;
-  --star: #ffb400;
   --toast: #1e1e1e;
   --toast-foreground: #ffffff;
   --overlay: #3a3d5c;
-  --viewer: #0e1124;
-  --viewer-foreground: #ffffff;
-  --banner-blue: #007dfa;
   --banner-green: #08a24b;
   --banner-orange: #d06100;
-  --banner-purple: #7041b2;
-  --banner-black: #353b41;
-  --banner-foreground: #ffffff;
   --stat-1: #0032b1;
   --stat-2: #0066ff;
   --stat-3: #8f9bc8;
@@ -100,13 +93,7 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --animate-reveal: reveal 150ms var(--ease-out);
   --text-13: 0.8125rem;
-  @keyframes reveal {
-    from {
-      opacity: 0;
-    }
-  }
 }
 
 @theme inline {
@@ -128,17 +115,10 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-muted: var(--destructive-muted);
   --color-overlay: var(--overlay);
-  --color-star: var(--star);
   --color-toast: var(--toast);
   --color-toast-foreground: var(--toast-foreground);
-  --color-viewer: var(--viewer);
-  --color-viewer-foreground: var(--viewer-foreground);
-  --color-banner-blue: var(--banner-blue);
   --color-banner-green: var(--banner-green);
   --color-banner-orange: var(--banner-orange);
-  --color-banner-purple: var(--banner-purple);
-  --color-banner-black: var(--banner-black);
-  --color-banner-foreground: var(--banner-foreground);
   --color-stat-1: var(--stat-1);
   --color-stat-2: var(--stat-2);
   --color-stat-3: var(--stat-3);
@@ -242,7 +222,6 @@
   --warning: #ff9a4d;
   --warning-muted: #3a2414;
   --warning-bright: #ffa860;
-  --star: #ffc633;
   --toast: #f3f4fc;
   --toast-foreground: #171b36;
   --overlay: #05060f;

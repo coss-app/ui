@@ -98,9 +98,6 @@
   "warning-bright": {
     "note": "亮橘：只給圖示與點綴，不放文字"
   },
-  "star": {
-    "note": "星等黃：評分星星專用"
-  },
   "toast": {
     "note": "Grey_100"
   },
@@ -110,36 +107,12 @@
   "overlay": {
     "note": "彈窗遮罩（搭配 50% 透明）"
   },
-  "viewer": {
-    "note": "圖片預覽全螢幕底：照片是內容，淺深色同值",
-    "sameInDark": true
-  },
-  "viewer-foreground": {
-    "note": "圖片預覽上的字與控制鈕",
-    "sameInDark": true
-  },
-  "banner-blue": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
   "banner-green": {
     "note": "看板主題色：內容色，淺深色同值",
     "sameInDark": true
   },
   "banner-orange": {
     "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-purple": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-black": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-foreground": {
-    "note": "看板上的字與按鈕底",
     "sameInDark": true
   },
   "stat-1": {

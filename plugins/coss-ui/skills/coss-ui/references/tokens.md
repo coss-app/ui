@@ -65,29 +65,22 @@
 | `warning` | `#c65300` | `#ff9a4d` | Orange Dark：待受理 |
 | `warning-muted` | `#fff4ec` | `#3a2414` | 橘霧：警示淡底 |
 | `warning-bright` | `#ff8227` | `#ffa860` | 亮橘：只給圖示與點綴，不放文字 |
-| `star` | `#ffb400` | `#ffc633` | 星等黃：評分星星專用 |
 | `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色 |
 
-## 浮層與預覽
+## 浮層
 
 | Utility | 淺色 | 深色 | 用途 |
 | --- | --- | --- | --- |
 | `toast` | `#1e1e1e` | `#f3f4fc` | Grey_100 |
 | `toast-foreground` | `#ffffff` | `#171b36` | Toast 上的字 |
 | `overlay` | `#3a3d5c` | `#05060f` | 彈窗遮罩（搭配 50% 透明） |
-| `viewer` | `#0e1124` | 同淺色 | 圖片預覽全螢幕底：照片是內容，淺深色同值 |
-| `viewer-foreground` | `#ffffff` | 同淺色 | 圖片預覽上的字與控制鈕 |
 
 ## 看板主題色
 
 | Utility | 淺色 | 深色 | 用途 |
 | --- | --- | --- | --- |
-| `banner-blue` | `#007dfa` | 同淺色 | 看板主題色：內容色，淺深色同值 |
 | `banner-green` | `#08a24b` | 同淺色 | 看板主題色：內容色，淺深色同值 |
 | `banner-orange` | `#d06100` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-purple` | `#7041b2` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-black` | `#353b41` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-foreground` | `#ffffff` | 同淺色 | 看板上的字與按鈕底 |
 
 ## 即時統計色階
 
@@ -167,12 +160,6 @@
 | `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` |
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` |
 | `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` |
-
-## 動畫
-
-| Utility | 值 |
-| --- | --- |
-| `animate-reveal` | `reveal 150ms var(--ease-out)` |
 
 ## 字級
 

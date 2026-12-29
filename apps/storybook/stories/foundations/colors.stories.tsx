@@ -27,11 +27,11 @@ const GROUPS: { title: string; test: (name: string) => boolean }[] = [
   {
     title: "狀態 Status",
     test: (n) =>
-      /^--(destructive|success|info|warning|star)/.test(n),
+      /^--(destructive|success|info|warning)/.test(n),
   },
   {
     title: "表面與浮層 Surface",
-    test: (n) => /^--(card|popover|toast|overlay|viewer)/.test(n),
+    test: (n) => /^--(card|popover|toast|overlay)/.test(n),
   },
   { title: "品牌與動作 Brand", test: (n) => /^--(primary|brand|secondary|accent|selection)/.test(n) },
   {
