@@ -1,7 +1,6 @@
 const storySources = import.meta.glob<string>("../stories/*.stories.tsx", {
   query: "?raw",
   import: "default",
-  eager: true,
 });
 
 type Decl = { name: string; code: string };
@@ -32,12 +31,12 @@ function parseTopLevelDecls(source: string): Decl[] {
   return decls;
 }
 
-function declsOf(fileName: string | undefined): Decl[] {
+async function declsOf(fileName: string | undefined): Promise<Decl[]> {
   const key = Object.keys(storySources).find(
     (k) => fileName && k.endsWith(fileName.replace(/^\.\/stories\//, "/")),
   );
   if (!key) return [];
-  const source = storySources[key];
+  const source = await storySources[key]();
   return declCache.get(source) ?? parseTopLevelDecls(source);
 }
 
@@ -76,10 +75,10 @@ function withHelpers(code: string, decls: Decl[]) {
   return `${helpers.map((d) => d.code).join("\n\n")}\n\n${code}`;
 }
 
-export function transformSource(
+export async function transformSource(
   code: string,
   context: { parameters?: { fileName?: string } },
 ) {
   const unwrapped = unwrapRender(code);
-  return withHelpers(unwrapped, declsOf(context.parameters?.fileName));
+  return withHelpers(unwrapped, await declsOf(context.parameters?.fileName));
 }
