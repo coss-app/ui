@@ -65,6 +65,16 @@ describe("組件實際渲染", () => {
     assert.equal(thumbs({ defaultValue: [20, 80] }), 2);
   });
 
+  it("Slider 的 aria-label 傳到每個滑塊", async () => {
+    const { Slider } = await component("slider");
+    const names = (props) =>
+      (renderToStaticMarkup(h(Slider, { "aria-label": "門檻", ...props })).match(/<input[^>]*>/g) ?? []).map(
+        (input) => input.match(/aria-label="([^"]*)"/)?.[1],
+      );
+    assert.deepEqual(names({ defaultValue: [40] }), ["門檻"]);
+    assert.deepEqual(names({ defaultValue: [20, 80] }), ["門檻（1／2）", "門檻（2／2）"]);
+  });
+
   it("Tabs 直向時方向傳到 Base UI", async () => {
     const { Tabs, TabsList, TabsTrigger } = await component("tabs");
     const html = renderToStaticMarkup(

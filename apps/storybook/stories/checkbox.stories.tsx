@@ -10,7 +10,7 @@ const meta = {
     indeterminate: { control: "boolean" },
     "aria-invalid": { control: "boolean" },
   },
-  args: { disabled: false, indeterminate: false, "aria-invalid": false, defaultChecked: true },
+  args: { disabled: false, indeterminate: false, "aria-invalid": false, defaultChecked: true, "aria-label": "通知客戶處理進度" },
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;

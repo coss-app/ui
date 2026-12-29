@@ -20,6 +20,7 @@ const meta = {
     step: 1,
     disabled: false,
     orientation: "horizontal",
+    "aria-label": "滿意度門檻",
   },
   decorators: [
     (Story) => (
@@ -36,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {};
 
 export const Range: Story = {
-  args: { defaultValue: [20, 80] },
+  args: { defaultValue: [20, 80], "aria-label": "滿意度範圍" },
 };
 
 export const Controlled: Story = {
@@ -49,6 +50,7 @@ export const Controlled: Story = {
           <span className="text-sm tabular-nums text-muted-foreground">{value[0]} 小時</span>
         </div>
         <Slider
+          aria-label="回覆時限（小時）"
           value={value}
           onValueChange={(v) => setValue(Array.isArray(v) ? [...v] : [v])}
           min={1}
@@ -64,11 +66,11 @@ export const States: Story = {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <Label>滿意度門檻（停用）</Label>
-        <Slider defaultValue={[60]} disabled />
+        <Slider aria-label="滿意度門檻" defaultValue={[60]} disabled />
       </div>
       <div className="flex flex-col gap-2">
         <Label>步進 10</Label>
-        <Slider defaultValue={[30]} step={10} />
+        <Slider aria-label="步進 10" defaultValue={[30]} step={10} />
       </div>
     </div>
   ),
@@ -77,8 +79,8 @@ export const States: Story = {
 export const Vertical: Story = {
   render: () => (
     <div className="flex h-48 gap-8">
-      <Slider defaultValue={[50]} orientation="vertical" />
-      <Slider defaultValue={[25, 75]} orientation="vertical" />
+      <Slider aria-label="音量" defaultValue={[50]} orientation="vertical" />
+      <Slider aria-label="音量範圍" defaultValue={[25, 75]} orientation="vertical" />
     </div>
   ),
 };
