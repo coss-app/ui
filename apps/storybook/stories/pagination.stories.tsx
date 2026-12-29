@@ -51,7 +51,7 @@ export const Default: Story = {
 };
 
 function Interactive() {
-  const total = 8;
+  const total = 5;
   const [page, setPage] = useState(1);
   const go = (p: number) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -60,7 +60,7 @@ function Interactive() {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-sm text-muted-foreground">
-        第 {page} / {total} 頁，共 156 張工單
+        第 {page} / {total} 頁，共 98 張工單
       </p>
       <Pagination>
         <PaginationContent>

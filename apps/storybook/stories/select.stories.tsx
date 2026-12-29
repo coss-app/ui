@@ -26,7 +26,7 @@ type Args = {
 function StatusSelect({ size, disabled, invalid }: Args) {
   return (
     <Select items={statuses} disabled={disabled}>
-      <SelectTrigger size={size} aria-invalid={invalid || undefined} className="w-56">
+      <SelectTrigger size={size} aria-label="工單狀態" aria-invalid={invalid || undefined} className="w-56">
         <SelectValue placeholder="選擇工單狀態" />
       </SelectTrigger>
       <SelectContent>
@@ -93,7 +93,7 @@ export const GroupsAndDefaultValue: Story = {
       defaultValue="ben"
       items={[...agents.north, ...agents.south]}
     >
-      <SelectTrigger className="w-56">
+      <SelectTrigger aria-label="客服人員" className="w-56">
         <SelectValue placeholder="指派客服人員" />
       </SelectTrigger>
       <SelectContent>
@@ -122,7 +122,7 @@ export const GroupsAndDefaultValue: Story = {
 export const LongList: Story = {
   render: () => (
     <Select>
-      <SelectTrigger className="w-56">
+      <SelectTrigger aria-label="縣市" className="w-56">
         <SelectValue placeholder="選擇縣市" />
       </SelectTrigger>
       <SelectContent>

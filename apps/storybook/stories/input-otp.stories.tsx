@@ -17,6 +17,7 @@ const meta = {
   args: {
     maxLength: 6,
     disabled: false,
+    "aria-label": "驗證碼",
     pattern: REGEXP_ONLY_DIGITS,
     render: undefined,
     children: (

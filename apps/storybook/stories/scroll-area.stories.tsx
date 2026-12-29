@@ -30,7 +30,7 @@ export const Vertical: Story = {
 
 export const Horizontal: Story = {
   render: () => (
-    <ScrollArea className="w-96 rounded-lg border whitespace-nowrap">
+    <ScrollArea className="w-full max-w-96 rounded-lg border whitespace-nowrap">
       <div className="flex w-max gap-4 p-4">
         {["客服一組", "客服二組", "帳務組", "技術支援", "物流組", "VIP 專線", "夜間值班"].map((team) => (
           <div key={team} className="flex h-24 w-36 items-center justify-center rounded-lg bg-muted text-sm">

@@ -56,11 +56,11 @@ export const States: Story = {
 export const Types: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <Input type="password" placeholder="密碼" />
-      <Input type="number" placeholder="處理時數" />
-      <Input type="search" placeholder="搜尋工單" />
-      <Input type="date" />
-      <Input type="file" />
+      <Input type="password" aria-label="密碼" placeholder="密碼" />
+      <Input type="number" aria-label="處理時數" placeholder="處理時數" />
+      <Input type="search" aria-label="搜尋工單" placeholder="搜尋工單" />
+      <Input type="date" aria-label="到期日" />
+      <Input type="file" aria-label="附件" />
     </div>
   ),
 };

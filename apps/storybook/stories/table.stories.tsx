@@ -119,7 +119,9 @@ export const SelectableRows: Story = {
           <TableHead>工單編號</TableHead>
           <TableHead>主旨</TableHead>
           <TableHead>狀態</TableHead>
-          <TableHead className="w-12" />
+          <TableHead className="w-12">
+            <span className="sr-only">操作</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

@@ -23,7 +23,7 @@ const meta = {
     disabled: { control: "boolean" },
     "aria-invalid": { control: "boolean" },
   },
-  args: { size: "default", disabled: false, "aria-invalid": false, children: options },
+  args: { size: "default", disabled: false, "aria-invalid": false, "aria-label": "問題類型", children: options },
 } satisfies Meta<typeof NativeSelect>;
 
 export default meta;
@@ -34,15 +34,15 @@ export const Playground: Story = {};
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
-      <NativeSelect>{options}</NativeSelect>
-      <NativeSelect size="sm">{options}</NativeSelect>
+      <NativeSelect aria-label="問題類型">{options}</NativeSelect>
+      <NativeSelect size="sm" aria-label="問題類型">{options}</NativeSelect>
     </div>
   ),
 };
 
 export const WithGroups: Story = {
   render: () => (
-    <NativeSelect defaultValue="tp">
+    <NativeSelect defaultValue="tp" aria-label="服務中心">
       <NativeSelectOptGroup label="北區">
         <NativeSelectOption value="tp">台北服務中心</NativeSelectOption>
         <NativeSelectOption value="ty">桃園服務中心</NativeSelectOption>
@@ -58,8 +58,8 @@ export const WithGroups: Story = {
 export const States: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
-      <NativeSelect aria-invalid>{options}</NativeSelect>
-      <NativeSelect disabled defaultValue="repair">{options}</NativeSelect>
+      <NativeSelect aria-invalid aria-label="問題類型">{options}</NativeSelect>
+      <NativeSelect disabled aria-label="問題類型" defaultValue="repair">{options}</NativeSelect>
     </div>
   ),
 };

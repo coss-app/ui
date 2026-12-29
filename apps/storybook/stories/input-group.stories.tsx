@@ -72,7 +72,7 @@ export const Buttons: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <InputGroup>
-        <InputGroupInput readOnly defaultValue="https://support.example.com/t/1024" />
+        <InputGroupInput readOnly aria-label="工單連結" defaultValue="https://support.example.com/t/1024" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="複製連結">
             <CopyIcon />
@@ -132,7 +132,7 @@ export const States: Story = {
         <InputGroupAddon>
           <AtSignIcon />
         </InputGroupAddon>
-        <InputGroupInput aria-invalid defaultValue="service@" />
+        <InputGroupInput aria-invalid aria-label="電子郵件" defaultValue="service@" />
       </InputGroup>
       <InputGroup data-disabled="true">
         <InputGroupAddon>
