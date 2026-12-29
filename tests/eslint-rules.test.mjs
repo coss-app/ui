@@ -130,3 +130,16 @@ describe("transition-all（專案設定）", () => {
     assert.equal((await lint('export const a = "transition-[background-color,box-shadow] transition-colors";\n')).length, 0);
   });
 });
+
+describe("components 屬性內不定義組件（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const lint = async (source, file) => (await eslint.lintText(source, { filePath: new URL(file, import.meta.url).pathname }))[0].messages;
+  const files = ["../packages/ui/src/components/ui/x.tsx", "../apps/storybook/stories/x.stories.tsx"];
+
+  it("擋下寫在 render 內的組件，放行模組層級的物件", async () => {
+    for (const file of files) {
+      assert.equal((await lint("export const a = <P components={{ Root: () => null }} />;\n", file)).length, 1, file);
+      assert.equal((await lint("export const a = <P components={{ ...parts, ...components }} />;\n", file)).length, 0, file);
+    }
+  });
+});

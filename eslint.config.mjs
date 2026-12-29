@@ -13,6 +13,11 @@ const asChild = {
   message: "Base UI 用 render prop 組合，不用 asChild。",
 };
 
+const nestedComponents = {
+  selector: "JSXAttribute[name.name='components'] :matches(ArrowFunctionExpression, FunctionExpression)",
+  message: "components 的組件在模組層級定義；寫在 render 內每次都是新型別，會整個卸載重建並遺失焦點。",
+};
+
 const fontWeight = [
   { selector: `Literal[value=${FONT_WEIGHT}]`, message: "字重只用 400／500／600，不用 font-bold／extrabold／black。" },
   { selector: `TemplateElement[value.raw=${FONT_WEIGHT}]`, message: "字重只用 400／500／600，不用 font-bold／extrabold／black。" },
@@ -77,7 +82,7 @@ export default defineConfig([
   {
     files: ["packages/ui/src/**/*.{ts,tsx}"],
     rules: {
-      "no-restricted-syntax": ["error", asChild, ...fontWeight, ...transitionAll, ...textSize13],
+      "no-restricted-syntax": ["error", asChild, nestedComponents, ...fontWeight, ...transitionAll, ...textSize13],
       "no-restricted-imports": [
         "error",
         {
@@ -93,7 +98,7 @@ export default defineConfig([
   {
     files: ["apps/storybook/stories/*.stories.tsx"],
     rules: {
-      "no-restricted-syntax": ["error", asChild],
+      "no-restricted-syntax": ["error", asChild, nestedComponents],
       "no-restricted-imports": [
         "error",
         {

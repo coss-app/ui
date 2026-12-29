@@ -93,6 +93,13 @@ describe("組件實際渲染", () => {
     assert.equal(renderToStaticMarkup(h(CommandDialog, { open: false }, "內容")), "");
   });
 
+  it("Calendar 的週數是列標題，不把物件寫進 DOM", async () => {
+    const { Calendar } = await component("calendar");
+    const html = renderToStaticMarkup(h(Calendar, { showWeekNumber: true, month: new Date(2026, 11, 1) }));
+    assert.doesNotMatch(html, /\[object Object\]/);
+    assert.match(html, /<th[^>]*scope="row"/);
+  });
+
   it("Combobox 只有圖示的按鈕都有名稱", async () => {
     const { Combobox, ComboboxInput } = await component("combobox");
     const html = renderToStaticMarkup(
