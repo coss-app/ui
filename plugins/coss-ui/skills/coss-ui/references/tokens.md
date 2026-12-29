@@ -47,6 +47,8 @@
 | `border-strong` | `#b1b7e6` | `#3f4775` | grey 40：中性按鈕框 |
 | `input` | `#dee1f4` | `#2c3258` | 輸入框邊線 |
 | `ring` | `#2d336b` | `#9aa3cf` | 聚焦框線 |
+| `nav-inactive` | `#6773a6` | `#7c83a6` | 手機底部導覽未選中的項目 |
+| `cap-border` | `#b1b7e6` | `#2c3258` | 登入驗證碼圖片的外框 |
 
 ## 狀態色
 
@@ -60,32 +62,25 @@
 | `info` | `#0066ff` | `#5c9dff` | blue default：連結、資訊提示 |
 | `info-muted` | `#f1f6ff` | `#16264a` | blue lighter：資訊提示底 |
 | `info-foreground` | `#0032b1` | `#a9c8ff` | blue dark：資訊提示文字 |
-| `info-subtle` | `#f3f7ff` | `#121d3a` | blue lightest：大面積提示區 |
 | `warning` | `#c65300` | `#ff9a4d` | Orange Dark：待受理 |
 | `warning-muted` | `#fff4ec` | `#3a2414` | 橘霧：警示淡底 |
 | `warning-bright` | `#ff8227` | `#ffa860` | 亮橘：只給圖示與點綴，不放文字 |
-| `star` | `#ffb400` | `#ffc633` | 星等黃：評分星星專用 |
+| `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色 |
 
-## 浮層與預覽
+## 浮層
 
 | Utility | 淺色 | 深色 | 用途 |
 | --- | --- | --- | --- |
 | `toast` | `#1e1e1e` | `#f3f4fc` | Grey_100 |
 | `toast-foreground` | `#ffffff` | `#171b36` | Toast 上的字 |
 | `overlay` | `#3a3d5c` | `#05060f` | 彈窗遮罩（搭配 50% 透明） |
-| `viewer` | `#0e1124` | 同淺色 | 圖片預覽全螢幕底：照片是內容，淺深色同值 |
-| `viewer-foreground` | `#ffffff` | 同淺色 | 圖片預覽上的字與控制鈕 |
 
 ## 看板主題色
 
 | Utility | 淺色 | 深色 | 用途 |
 | --- | --- | --- | --- |
-| `banner-blue` | `#007dfa` | 同淺色 | 看板主題色：內容色，淺深色同值 |
 | `banner-green` | `#08a24b` | 同淺色 | 看板主題色：內容色，淺深色同值 |
 | `banner-orange` | `#d06100` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-purple` | `#7041b2` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-black` | `#353b41` | 同淺色 | 看板主題色：內容色，淺深色同值 |
-| `banner-foreground` | `#ffffff` | 同淺色 | 看板上的字與按鈕底 |
 
 ## 即時統計色階
 
@@ -94,7 +89,7 @@
 | `stat-1` | `#0032b1` | `#a9c8ff` | blue dark |
 | `stat-2` | `#0066ff` | `#5c9dff` | blue default |
 | `stat-3` | `#8f9bc8` | `#6f79a8` | grey 50 |
-| `stat-4` | `#b1b7e6` | `#4a5384` | grey 40 |
+| `stat-4` | `#b1b7e6` | `#6f79a8` | grey 40；深色與 stat-3 同值 |
 | `stat-5` | `#dee1f4` | `#2c3258` | grey 30 |
 | `stat-soft` | `#d9e6ff` | `#1f3566` | blue light |
 | `stat-on-strong` | `#ffffff` | `#0e1124` | 即時統計深色段上的字 |
@@ -150,6 +145,14 @@
 | `rounded-3xl` | `calc(var(--radius) * 2.2)` |
 | `rounded-4xl` | `calc(var(--radius) * 2.6)` |
 
+## 陰影（只給浮層）
+
+| Utility | 值 |
+| --- | --- |
+| `shadow-menu` | `0 4px 10px 0 rgb(60 60 85 / 0.2)`；深色 `0 4px 10px rgb(0 0 0 / 0.45)` |
+| `shadow-tab` | `0 0 4px rgb(0 0 0 / 0.2)`；深色 `0 0 4px rgb(0 0 0 / 0.4)` |
+| `shadow-float` | `0 8px 30px rgb(34 41 98 / 0.12)`；深色 `0 8px 30px rgb(0 0 0 / 0.45)` |
+
 ## 動畫曲線
 
 | Utility | 值 |
@@ -158,23 +161,8 @@
 | `ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` |
 | `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` |
 
-## 動畫
-
-| Utility | 值 |
-| --- | --- |
-| `animate-reveal` | `reveal 150ms var(--ease-out)` |
-
 ## 字級
 
 | Utility | 值 |
 | --- | --- |
 | `text-13` | `0.8125rem` |
-
-## 陰影（只給浮層）
-
-| Utility | 值 |
-| --- | --- |
-| `shadow-menu` | `0 4px 10px 0 rgb(60 60 85 / 0.2)` |
-| `shadow-picker` | `0 0 10px rgb(0 0 0 / 0.25), 0 4px 5px rgb(60 60 85 / 0.4)` |
-| `shadow-tab` | `0 0 4px rgb(0 0 0 / 0.2)` |
-| `shadow-float` | `0 8px 30px rgb(34 41 98 / 0.12)` |

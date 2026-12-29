@@ -71,6 +71,9 @@
   "destructive-muted": {
     "note": "珊瑚霧：錯誤淡底"
   },
+  "err-text": {
+    "note": "欄位錯誤文字：FieldError 固定用此色"
+  },
   "success-foreground": {
     "note": "成功標籤字（綠，獨立於 primary）"
   },
@@ -86,9 +89,6 @@
   "info-foreground": {
     "note": "blue dark：資訊提示文字"
   },
-  "info-subtle": {
-    "note": "blue lightest：大面積提示區"
-  },
   "warning": {
     "note": "Orange Dark：待受理"
   },
@@ -97,9 +97,6 @@
   },
   "warning-bright": {
     "note": "亮橘：只給圖示與點綴，不放文字"
-  },
-  "star": {
-    "note": "星等黃：評分星星專用"
   },
   "toast": {
     "note": "Grey_100"
@@ -110,36 +107,12 @@
   "overlay": {
     "note": "彈窗遮罩（搭配 50% 透明）"
   },
-  "viewer": {
-    "note": "圖片預覽全螢幕底：照片是內容，淺深色同值",
-    "sameInDark": true
-  },
-  "viewer-foreground": {
-    "note": "圖片預覽上的字與控制鈕",
-    "sameInDark": true
-  },
-  "banner-blue": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
   "banner-green": {
     "note": "看板主題色：內容色，淺深色同值",
     "sameInDark": true
   },
   "banner-orange": {
     "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-purple": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-black": {
-    "note": "看板主題色：內容色，淺深色同值",
-    "sameInDark": true
-  },
-  "banner-foreground": {
-    "note": "看板上的字與按鈕底",
     "sameInDark": true
   },
   "stat-1": {
@@ -152,7 +125,7 @@
     "note": "grey 50"
   },
   "stat-4": {
-    "note": "grey 40"
+    "note": "grey 40；深色與 stat-3 同值"
   },
   "stat-5": {
     "note": "grey 30"
@@ -168,6 +141,12 @@
   },
   "border-strong": {
     "note": "grey 40：中性按鈕框"
+  },
+  "nav-inactive": {
+    "note": "手機底部導覽未選中的項目"
+  },
+  "cap-border": {
+    "note": "登入驗證碼圖片的外框"
   },
   "input": {
     "note": "輸入框邊線"

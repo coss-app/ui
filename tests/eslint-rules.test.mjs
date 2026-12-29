@@ -53,7 +53,7 @@ tester.run("coss/selected-uses-primary", coss.rules["selected-uses-primary"], {
     { code: '<div className="aria-invalid:data-checked:border-info" />', errors: 1 },
     { code: '<div className="has-data-checked:bg-info-muted has-data-checked:border-info/40" />', errors: 2 },
     { code: '<div className="aria-pressed:text-info" />', errors: 1 },
-    { code: '<div className="data-[state=selected]:bg-info-subtle" />', errors: 1 },
+    { code: '<div className="data-[state=selected]:bg-info-muted" />', errors: 1 },
     { code: '<div className="data-[range-start=true]:bg-info" />', errors: 1 },
     { code: '<div className="group-data-checked/choice:border-info" />', errors: 1 },
     { code: '<div className="hover:bg-success-muted" />', errors: 1 },
