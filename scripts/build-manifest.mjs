@@ -164,8 +164,8 @@ function parseDeclarations(block) {
 const TOKEN_GROUPS = [
   ["表面與文字", /^(background|foreground|heading|card|card-foreground|popover|popover-foreground)$/],
   ["品牌與主要動作", /^(primary|primary-foreground|primary-hover|primary-disabled|primary-muted|primary-muted-foreground|brand|selection)$/],
-  ["中性與邊框", /^(secondary|secondary-foreground|muted|muted-foreground|placeholder|accent|accent-foreground|border|border-strong|input|ring)$/],
-  ["狀態色", /^(destructive|destructive-foreground|destructive-muted|success-foreground|success-muted|info|info-muted|info-foreground|info-subtle|warning|warning-muted|warning-bright|star)$/],
+  ["中性與邊框", /^(secondary|secondary-foreground|muted|muted-foreground|placeholder|accent|accent-foreground|nav-inactive|border|border-strong|cap-border|input|ring)$/],
+  ["狀態色", /^(destructive|destructive-foreground|destructive-muted|err-text|success-foreground|success-muted|info|info-muted|info-foreground|info-subtle|warning|warning-muted|warning-bright|star)$/],
   ["浮層與預覽", /^(toast|toast-foreground|overlay|viewer|viewer-foreground)$/],
   ["看板主題色", /^banner-/],
   ["即時統計色階", /^stat-/],
@@ -207,6 +207,12 @@ function collectTokens(css, tokenNotes) {
   push("圓角", "radius", "rounded-lg", root.get("radius")?.value ?? "?", tokenNotes.radius?.note ?? "");
   for (const [name, { value }] of inline) {
     if (name.startsWith("radius-")) push("圓角", name, `rounded-${name.slice(7)}`, value, "");
+    else if (name.startsWith("shadow-")) {
+      const light = root.get(name)?.value;
+      const darkValue = dark.get(name)?.value;
+      if (!light || !darkValue) fail(`globals.css 陰影 token「${name}」缺 :root 或 .dark 值`);
+      push("陰影（只給浮層）", name, name, `${light}\`；深色 \`${darkValue}`, "");
+    }
   }
   for (const [name, { value }] of theme) {
     if (name.startsWith("text-")) push("字級", name, name, value, "");

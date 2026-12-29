@@ -71,6 +71,9 @@
   "destructive-muted": {
     "note": "珊瑚霧：錯誤淡底"
   },
+  "err-text": {
+    "note": "欄位錯誤文字：FieldError 固定用此色"
+  },
   "success-foreground": {
     "note": "成功標籤字（綠，獨立於 primary）"
   },
@@ -152,7 +155,7 @@
     "note": "grey 50"
   },
   "stat-4": {
-    "note": "grey 40"
+    "note": "grey 40；深色與 stat-3 同值"
   },
   "stat-5": {
     "note": "grey 30"
@@ -168,6 +171,12 @@
   },
   "border-strong": {
     "note": "grey 40：中性按鈕框"
+  },
+  "nav-inactive": {
+    "note": "未選中的導覽文字"
+  },
+  "cap-border": {
+    "note": "膠囊形元件的框線"
   },
   "input": {
     "note": "輸入框邊線"

@@ -47,6 +47,8 @@
 | `border-strong` | `#b1b7e6` | `#3f4775` | grey 40：中性按鈕框 |
 | `input` | `#dee1f4` | `#2c3258` | 輸入框邊線 |
 | `ring` | `#2d336b` | `#9aa3cf` | 聚焦框線 |
+| `nav-inactive` | `#6773a6` | `#7c83a6` | 未選中的導覽文字 |
+| `cap-border` | `#b1b7e6` | `#2c3258` | 膠囊形元件的框線 |
 
 ## 狀態色
 
@@ -65,6 +67,7 @@
 | `warning-muted` | `#fff4ec` | `#3a2414` | 橘霧：警示淡底 |
 | `warning-bright` | `#ff8227` | `#ffa860` | 亮橘：只給圖示與點綴，不放文字 |
 | `star` | `#ffb400` | `#ffc633` | 星等黃：評分星星專用 |
+| `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色 |
 
 ## 浮層與預覽
 
@@ -94,7 +97,7 @@
 | `stat-1` | `#0032b1` | `#a9c8ff` | blue dark |
 | `stat-2` | `#0066ff` | `#5c9dff` | blue default |
 | `stat-3` | `#8f9bc8` | `#6f79a8` | grey 50 |
-| `stat-4` | `#b1b7e6` | `#4a5384` | grey 40 |
+| `stat-4` | `#b1b7e6` | `#6f79a8` | grey 40；深色與 stat-3 同值 |
 | `stat-5` | `#dee1f4` | `#2c3258` | grey 30 |
 | `stat-soft` | `#d9e6ff` | `#1f3566` | blue light |
 | `stat-on-strong` | `#ffffff` | `#0e1124` | 即時統計深色段上的字 |
@@ -150,6 +153,15 @@
 | `rounded-3xl` | `calc(var(--radius) * 2.2)` |
 | `rounded-4xl` | `calc(var(--radius) * 2.6)` |
 
+## 陰影（只給浮層）
+
+| Utility | 值 |
+| --- | --- |
+| `shadow-menu` | `0 4px 10px 0 rgb(60 60 85 / 0.2)`；深色 `0 4px 10px rgb(0 0 0 / 0.45)` |
+| `shadow-tab` | `0 0 4px rgb(0 0 0 / 0.2)`；深色 `0 0 4px rgb(0 0 0 / 0.4)` |
+| `shadow-float` | `0 8px 30px rgb(34 41 98 / 0.12)`；深色 `0 8px 30px rgb(0 0 0 / 0.45)` |
+| `shadow-picker` | `0 0 10px rgb(0 0 0 / 0.25), 0 4px 5px rgb(60 60 85 / 0.4)` |
+
 ## 動畫曲線
 
 | Utility | 值 |
@@ -169,12 +181,3 @@
 | Utility | 值 |
 | --- | --- |
 | `text-13` | `0.8125rem` |
-
-## 陰影（只給浮層）
-
-| Utility | 值 |
-| --- | --- |
-| `shadow-menu` | `0 4px 10px 0 rgb(60 60 85 / 0.2)` |
-| `shadow-picker` | `0 0 10px rgb(0 0 0 / 0.25), 0 4px 5px rgb(60 60 85 / 0.4)` |
-| `shadow-tab` | `0 0 4px rgb(0 0 0 / 0.2)` |
-| `shadow-float` | `0 8px 30px rgb(34 41 98 / 0.12)` |
