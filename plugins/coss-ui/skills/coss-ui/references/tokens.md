@@ -40,7 +40,7 @@
 | `secondary-foreground` | `#2d336b` | `#e4e7f7` | secondary 底上的字 |
 | `muted` | `#eff0f8` | `#232845` | grey 20：輸入框填色 |
 | `muted-foreground` | `#5566a4` | `#9aa3cf` | grey 60：次要文字 |
-| `placeholder` | `#8f9bc8` | `#6f79a8` | grey 50 |
+| `placeholder` | `#5e6aa3` | `#6f79a8` | 灰藍：placeholder、表頭、次要圖示 |
 | `accent` | `#eff0f8` | `#262c4e` | hover 底 |
 | `accent-foreground` | `#2d336b` | `#e4e7f7` | accent 底上的字 |
 | `border` | `#dee1f4` | `#2c3258` | grey 30：分隔線 |
@@ -65,7 +65,7 @@
 | `warning` | `#c65300` | `#ff9a4d` | Orange Dark：待受理 |
 | `warning-muted` | `#fff4ec` | `#3a2414` | 橘霧：警示淡底 |
 | `warning-bright` | `#ff8227` | `#ffa860` | 亮橘：只給圖示與點綴，不放文字 |
-| `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色 |
+| `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色，FormMessage、FormLabel、QuestionnaireError 預設用此色 |
 
 ## 浮層
 
