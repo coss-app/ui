@@ -143,3 +143,14 @@ describe("components 屬性內不定義組件（專案設定）", () => {
     }
   });
 });
+
+describe("font-medium（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const lint = async (name) =>
+    (await eslint.lintText('export const a = "text-sm font-medium";\n', { filePath: new URL(`../packages/ui/src/components/ui/${name}`, import.meta.url).pathname }))[0].messages;
+
+  it("一般組件擋下，日期格放行", async () => {
+    assert.equal((await lint("x.tsx")).length, 1);
+    assert.equal((await lint("calendar.tsx")).length, 0);
+  });
+});

@@ -33,6 +33,13 @@ const textSize13 = [
   { selector: "TemplateElement[value.raw=/\\btext-\\[(13px|0\\.8125rem)\\]/]", message: "13px 字級用 text-13，不寫 text-[13px]／text-[0.8125rem]。" },
 ];
 
+const mediumWeight = [
+  { selector: "Literal[value=/\\bfont-medium\\b/]", message: "font-medium 只給日期格、圖表數值與 Kbd；其他用 400 或 600（DESIGN.md「Typography Rules」）。" },
+  { selector: "TemplateElement[value.raw=/\\bfont-medium\\b/]", message: "font-medium 只給日期格、圖表數值與 Kbd；其他用 400 或 600（DESIGN.md「Typography Rules」）。" },
+];
+
+const uiSyntax = [asChild, nestedComponents, ...fontWeight, ...transitionAll, ...textSize13];
+
 export default defineConfig([
   { ignores: ["**/storybook-static/**", "**/dist/**", "**/node_modules/**", "**/.cache/**"] },
   {
@@ -82,7 +89,7 @@ export default defineConfig([
   {
     files: ["packages/ui/src/**/*.{ts,tsx}"],
     rules: {
-      "no-restricted-syntax": ["error", asChild, nestedComponents, ...fontWeight, ...transitionAll, ...textSize13],
+      "no-restricted-syntax": ["error", ...uiSyntax, ...mediumWeight],
       "no-restricted-imports": [
         "error",
         {
@@ -94,6 +101,10 @@ export default defineConfig([
         },
       ],
     },
+  },
+  {
+    files: ["packages/ui/src/components/ui/{calendar,chart,kbd}.tsx"],
+    rules: { "no-restricted-syntax": ["error", ...uiSyntax] },
   },
   {
     files: ["apps/storybook/stories/*.stories.tsx"],

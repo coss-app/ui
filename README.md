@@ -81,6 +81,8 @@ tests/                    # node:test 測試
 .github/workflows/        # CI、文件站部署、發佈
 eslint.config.mjs         # lint 設定
 DESIGN.md                 # 設計規範
+PRODUCT.md                # 產品說明
+SECURITY.md               # 安全說明
 REVIEW.md                 # Review 指引
 CLAUDE.md                 # 專案指引
 package.json              # workspace 設定
@@ -132,7 +134,7 @@ up-design/                # up-design 報告
 | [`shadcn-cli.md`](./.claude/rules/shadcn-cli.md)                   | 加組件：`--overwrite` 先看 diff、shadcn-tailwind.css 同步                     |
 | [`storybook-branding.md`](./.claude/rules/storybook-branding.md)   | 文件站品牌：分頁標題、favicon、建置後改寫 `<title>`、靜態檔                   |
 | [`storybook.md`](./.claude/rules/storybook.md)                     | 文件站：story 命名、手冊 MDX、範例慣例                                        |
-| [`ui-component-styles.md`](./.claude/rules/ui-component-styles.md) | 組件 class 慣例：輸入框、浮層、選中色、圓角、字重                             |
+| [`ui-component-styles.md`](./.claude/rules/ui-component-styles.md) | 組件 class 慣例：輸入框、浮層、選中色、圓角                                   |
 
 ## 🪝 Hooks
 
