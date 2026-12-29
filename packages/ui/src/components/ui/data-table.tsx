@@ -375,7 +375,7 @@ function DataTable<TData extends RowData>({
                     onClick={() => column.toggleSorting()}
                     className={cn(
                       menuRowClass,
-                      direction && "font-semibold text-primary"
+                      direction && "font-semibold text-primary dark:text-primary-muted-foreground"
                     )}
                   >
                     {getColumnLabel(column)}

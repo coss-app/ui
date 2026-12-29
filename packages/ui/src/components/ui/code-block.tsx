@@ -110,12 +110,12 @@ function CodeBlockCopyButton({
         data-copied={copied || undefined}
         variant={variant}
         size={size}
-        aria-label={copied ? "Copied" : "Copy"}
+        aria-label={copied ? "已複製" : "複製"}
         className={cn(className)}
         onClick={(event) => {
           onClick?.(event)
           navigator.clipboard
-            .writeText(value)
+            ?.writeText(value)
             .then(() => setCopied(true))
             .catch(() => {})
         }}
@@ -130,7 +130,7 @@ function CodeBlockCopyButton({
         )}
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? "已複製" : ""}
       </span>
     </>
   )

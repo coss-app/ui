@@ -9,6 +9,8 @@ const DIR = path.join(ROOT, "packages/ui/src/components/ui");
 
 const PATTERNS = [
   /\b(?:aria-label|aria-roledescription|title)\s*=\s*"([^"]*)"/g,
+  /\b(?:copied|open|checked|loading) \? "([^"]*)"/g,
+  /\b(?:copied|open|checked|loading) \? "[^"]*" : "([^"]*)"/g,
   /\b(?:title|description|label)\s*=\s*"([^"]*)"\s*,/g,
   /className="sr-only">([^<{]+)</g,
   /<(?:SheetTitle|SheetDescription|DialogTitle|DialogDescription)>([^<{]+)</g,
@@ -23,7 +25,7 @@ describe("組件內建文字", () => {
       for (const pattern of PATTERNS) {
         for (const match of source.matchAll(pattern)) {
           const text = match[1] ?? match[0];
-          if (/[A-Za-z]{3,}/.test(text) && !/^\s*[a-z-]+\s*$/.test(text.replace(/[^\sa-z-]/g, "x"))) found.push(text.trim());
+          if (/[A-Za-z]{3,}/.test(text) && !/^[a-z-]+$/.test(text.trim())) found.push(text.trim());
         }
       }
       assert.deepEqual(found, []);
