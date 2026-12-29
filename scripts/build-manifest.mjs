@@ -165,7 +165,7 @@ const TOKEN_GROUPS = [
   ["表面與文字", /^(background|foreground|heading|card|card-foreground|popover|popover-foreground)$/],
   ["品牌與主要動作", /^(primary|primary-foreground|primary-hover|primary-disabled|primary-muted|primary-muted-foreground|brand|selection)$/],
   ["中性與邊框", /^(secondary|secondary-foreground|muted|muted-foreground|placeholder|accent|accent-foreground|nav-inactive|border|border-strong|cap-border|input|ring)$/],
-  ["狀態色", /^(destructive|destructive-foreground|destructive-muted|err-text|success-foreground|success-muted|info|info-muted|info-foreground|info-subtle|warning|warning-muted|warning-bright|star)$/],
+  ["狀態色", /^(destructive|destructive-foreground|destructive-muted|err-text|success-foreground|success-muted|info|info-muted|info-foreground|warning|warning-muted|warning-bright|star)$/],
   ["浮層與預覽", /^(toast|toast-foreground|overlay|viewer|viewer-foreground)$/],
   ["看板主題色", /^banner-/],
   ["即時統計色階", /^stat-/],

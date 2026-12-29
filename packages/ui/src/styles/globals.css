@@ -37,7 +37,6 @@
   --info: #0066ff;
   --info-muted: #f1f6ff;
   --info-foreground: #0032b1;
-  --info-subtle: #f3f7ff;
   --warning: #c65300;
   --warning-muted: #fff4ec;
   --warning-bright: #ff8227;
@@ -103,7 +102,6 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-reveal: reveal 150ms var(--ease-out);
   --text-13: 0.8125rem;
-  --shadow-picker: 0 0 10px rgb(0 0 0 / 0.25), 0 4px 5px rgb(60 60 85 / 0.4);
   @keyframes reveal {
     from {
       opacity: 0;
@@ -129,7 +127,6 @@
   --color-success-muted: var(--success-muted);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-muted: var(--destructive-muted);
-  --color-info-subtle: var(--info-subtle);
   --color-overlay: var(--overlay);
   --color-star: var(--star);
   --color-toast: var(--toast);
@@ -242,7 +239,6 @@
   --info: #5c9dff;
   --info-muted: #16264a;
   --info-foreground: #a9c8ff;
-  --info-subtle: #121d3a;
   --warning: #ff9a4d;
   --warning-muted: #3a2414;
   --warning-bright: #ffa860;

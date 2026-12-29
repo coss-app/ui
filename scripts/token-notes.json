@@ -89,9 +89,6 @@
   "info-foreground": {
     "note": "blue dark：資訊提示文字"
   },
-  "info-subtle": {
-    "note": "blue lightest：大面積提示區"
-  },
   "warning": {
     "note": "Orange Dark：待受理"
   },
@@ -173,10 +170,10 @@
     "note": "grey 40：中性按鈕框"
   },
   "nav-inactive": {
-    "note": "未選中的導覽文字"
+    "note": "手機底部導覽未選中的項目"
   },
   "cap-border": {
-    "note": "膠囊形元件的框線"
+    "note": "登入驗證碼圖片的外框"
   },
   "input": {
     "note": "輸入框邊線"
