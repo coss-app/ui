@@ -61,7 +61,7 @@ coss 公司通用組件庫：68 個 Base UI 組件＋ Tailwind v4 ＋一份 `glo
 3. 表單：簡單表單用 `Field` 系列；要 zod 驗證與自動帶出錯誤用 `Form`（react-hook-form）。同一表單不混用兩者。
 4. 寫完檢查：
    - 跑專案 typecheck（抓 `asChild`、不存在的 variant／prop）。
-   - 對改過的檔案或資料夾跑 `node <本 skill 資料夾>/scripts/check-usage.mjs src`。它抓型別檢查抓不到的：寫死 HEX 與 Tailwind 任意色值、預設色票（`gray-600`、`green-500`）、純黑、`font-bold`、`tracking-*`、預設陰影（`shadow-lg` 等）、`h-screen`／`100vh`、`transition-all`、`asChild`、`data-[state=…]`、本地 `@/components/ui/` import、停用縮放、正的 `tabindex`、「確定」「OK」按鈕、缺取消／關閉鈕的 `AlertDialog` 與底部 `Drawer`。依訊息修正後重跑；刻意例外在該行加 `coss-ui-ignore` 註解。
+   - 對改過的檔案或資料夾跑 `node <本 skill 資料夾>/scripts/check-usage.mjs src`。它抓型別檢查抓不到的：寫死 HEX 與 Tailwind 任意色值、預設色票（`gray-600`、`green-500`）、純黑、`font-bold`、`tracking-*`、預設陰影（`shadow-lg` 等）、`h-screen`／`100vh`、`transition-all`、`asChild`、`data-[state=…]`、本地 `@/components/ui/` import、停用縮放、正的 `tabindex`、擋貼上的 `onPaste`、「確定」「OK」按鈕、缺取消／關閉鈕的 `AlertDialog` 與底部 `Drawer`。依訊息修正後重跑；刻意例外在該行加 `coss-ui-ignore` 註解。
    - 專案已接 `@shadcn/lint`（見 [setup.md](references/setup.md)「設計規範 lint」）時，跑 `npm run lint` 修到零錯誤：它指出在組件上改 padding、圓角、顏色的 `className`，並列出可改用的 variant／size。
    - 人工確認：`*Label` 在 `*Group` 內、一個畫面只有一個主要按鈕。
 5. 組件缺功能或有 bug：不在專案內複製修改，回報到 coss-app/ui（github.com/coss-app/ui）統一修。

@@ -14,7 +14,7 @@
 
 lint 與測試沒有涵蓋，或只涵蓋一部分：
 
-- 發佈檔（`globals.css`、組件、`lint.json`、LICENSE）有變動要附 changeset，且 patch／minor／major 與實際相容性相符；刪組件或改 export 名稱是 major。
+- 發佈檔（`globals.css`、組件、`lint.json`、LICENSE）有變動要附 changeset，且 patch／minor／major 與實際相容性相符；不相容變更（刪組件、改 export 或 token 名稱）在 0.x 是 minor，1.0 之後是 major，且要寫明遷移方式。
 - UX 規則有三處內容要一起改（測試只比對章節標題）：skill 的 `ux-rules.md`、文件站 `10-ux-rules.mdx`、`DESIGN.md` 的摘要連結；`design-rules.md`、`decision-guide.md` 只放連結，不重述規則。
 - `lint.json` 的 contracts 與 `SKILL.md` 硬規則 6、7 同步；`check-usage.mjs` 的 `RULES`／`FILE_RULES` 與 `SKILL.md` 硬規則同步。
 - `scripts/*.mjs`、`.claude/hooks/*.mjs`、`eslint-rules/` 不做型別檢查，只靠 `tests/` 與 lint：hook 的錯誤處理（壞 symlink、缺 `node_modules`）與 `exit 2` 才會阻擋，其他非零結束碼不阻擋。
