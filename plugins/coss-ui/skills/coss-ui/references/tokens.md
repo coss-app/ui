@@ -40,7 +40,7 @@
 | `secondary-foreground` | `#2d336b` | `#e4e7f7` | secondary 底上的字 |
 | `muted` | `#eff0f8` | `#232845` | grey 20：輸入框填色 |
 | `muted-foreground` | `#5566a4` | `#9aa3cf` | grey 60：次要文字 |
-| `placeholder` | `#5e6aa3` | `#6f79a8` | 灰藍：placeholder、表頭、次要圖示 |
+| `placeholder` | `#5e6aa3` | `#8b94c1` | 灰藍：placeholder、表頭、次要圖示 |
 | `accent` | `#eff0f8` | `#262c4e` | hover 底 |
 | `accent-foreground` | `#2d336b` | `#e4e7f7` | accent 底上的字 |
 | `border` | `#dee1f4` | `#2c3258` | grey 30：分隔線 |
@@ -57,12 +57,12 @@
 | `destructive` | `#ef4564` | `#ff6b85` | red default |
 | `destructive-foreground` | `#c7334e` | `#ff9aac` | 深珊瑚：錯誤淡底上的字 |
 | `destructive-muted` | `#fff1f4` | `#3a1628` | 珊瑚霧：錯誤淡底 |
-| `success-foreground` | `#008746` | `#3ddc8e` | 成功標籤字（綠，獨立於 primary） |
+| `success-foreground` | `#007e41` | `#3ddc8e` | 成功標籤字（綠，獨立於 primary） |
 | `success-muted` | `#ecfef5` | `#12372a` | 薄荷霧：成功淡底 |
-| `info` | `#0066ff` | `#5c9dff` | blue default：連結、資訊提示 |
+| `info` | `#0062f5` | `#5c9dff` | blue default：連結、資訊提示 |
 | `info-muted` | `#f1f6ff` | `#16264a` | blue lighter：資訊提示底 |
 | `info-foreground` | `#0032b1` | `#a9c8ff` | blue dark：資訊提示文字 |
-| `warning` | `#c65300` | `#ff9a4d` | Orange Dark：待受理 |
+| `warning` | `#b84d00` | `#ff9a4d` | Orange Dark：待受理 |
 | `warning-muted` | `#fff4ec` | `#3a2414` | 橘霧：警示淡底 |
 | `warning-bright` | `#ff8227` | `#ffa860` | 亮橘：只給圖示與點綴，不放文字 |
 | `err-text` | `#c7334e` | `#ff6b85` | 欄位錯誤文字：FieldError 固定用此色，FormMessage、FormLabel、QuestionnaireError 預設用此色 |
