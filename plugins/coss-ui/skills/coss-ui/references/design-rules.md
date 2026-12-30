@@ -15,7 +15,7 @@
   - `bg-warning-muted` ↔ `text-warning`
   - `bg-destructive-muted` ↔ `text-destructive-foreground`
   - `bg-muted`／`bg-secondary` ↔ `text-foreground` 或 `text-muted-foreground`
-- 對比：`placeholder`、`border-strong` 只用於 placeholder、表頭、次要圖示、停用文字，不放主要資訊。`warning-bright`（亮橘）對比不足：不放白字、不單獨當文字色。
+- 對比：`placeholder` 用於 placeholder、表頭、時間戳記、次要圖示，不放主要資訊；`border-strong` 對比不足，只用於框線，不當文字色。`warning-bright`（亮橘）對比不足：不放白字、不單獨當文字色。
 - 資訊不只靠顏色：每個狀態同時有文字或圖示（Badge 帶文字、Alert 帶圖示）。
 
 ## 按鈕
@@ -39,7 +39,7 @@
 
 - label 在輸入框上方，間距 8px（`gap-2`）；欄位之間 16–20px（`gap-4`／`gap-5`）。
 - 輸入框高 40px、淡霧灰底、無預設框線；聚焦才出現框線並轉白底，錯誤時紅框。不自己加 `border`。
-- 錯誤用組件機制：`aria-invalid`＋`FieldError`／`FormMessage`（14/600 珊瑚色），不自己拼 `text-red-500`。
+- 錯誤用組件機制：`aria-invalid`＋`FieldError`（14/600）／`FormMessage`（14/400），文字都是 `err-text` 深珊瑚，不自己拼 `text-red-500`。
 - 說明文字用 `FieldDescription`／`FormDescription`；placeholder 只放範例值。
 - 送出鈕：送出中停用，Spinner 時機見 [ux-rules.md](ux-rules.md)。
 - 驗證時機、送出失敗的焦點、`autocomplete`、停用說明等行為見 [ux-rules.md](ux-rules.md)「6. 表單行為」。

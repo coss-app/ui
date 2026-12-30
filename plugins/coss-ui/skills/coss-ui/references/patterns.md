@@ -105,7 +105,7 @@ function TicketForm({
   const submit = (
     <Button type="submit" disabled={submitting} className={variant === "page" ? "w-full" : undefined}>
       {showSpinner && <Spinner data-icon="inline-start" />}
-      {showSpinner ? "建立中" : "建立工單"}
+      {showSpinner ? "建立中…" : "建立工單"}
     </Button>
   );
 

@@ -39,7 +39,7 @@ import {
 
 ### Calendar · `calendar`
 
-月曆選日期（單日、區間），日期選中用主色藍；放在 Popover 內做日期欄位。
+月曆選日期（單日、區間），日期選中用主色藍；單一日期欄位用 DatePicker，區間欄位放在 Popover 內。
 
 ```tsx
 import { Calendar, CalendarDayButton } from "@coss-app/ui/components/calendar";
@@ -194,7 +194,7 @@ import { Label } from "@coss-app/ui/components/label";
 
 ### NativeSelect · `native-select`
 
-原生 <select>，行動裝置體驗最好且最輕；選項少、不需搜尋時優先。
+原生 <select>；不引入 Drawer 時的簡易替代，選項少、不需搜尋時用。
 
 ```tsx
 import {

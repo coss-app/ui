@@ -9,7 +9,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 ## 0. 前置：Tailwind 必須是 v4
 
 ```bash
-npx tailwindcss --help | head -1   # 看版本
+npm ls tailwindcss   # 看版本
 ```
 
 如果還是 v3，先升級。升級工具會改設定檔與 class 名稱，請在沒有未提交變更時執行，跑完檢查 diff：
@@ -54,7 +54,7 @@ grep -rl '@/components/ui/button"' src app 2>/dev/null \
   | xargs sed -i 's#@/components/ui/button"#@coss-app/ui/components/button"#g'
 
 # 確認沒有引用後刪除本地副本
-grep -rn '@/components/ui/button"' src app || rm components/ui/button.tsx
+grep -rn '@/components/ui/button"' src app 2>/dev/null | grep . || rm components/ui/button.tsx
 ```
 
 `cn` 也可以改用套件的：`import { cn } from "@coss-app/ui/lib/utils"`。

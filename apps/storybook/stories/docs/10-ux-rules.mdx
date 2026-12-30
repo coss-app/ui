@@ -79,6 +79,7 @@ AI 助理用 <a href="/?path=/docs/使用手冊-claude-code-skill--docs" target=
 
 import type { ReactNode } from "react";
 import { useIsMobile } from "@coss-app/ui/hooks/use-mobile";
+import { Button } from "@coss-app/ui/components/button";
 import {
   Dialog,
   DialogContent,
@@ -87,7 +88,9 @@ import {
 } from "@coss-app/ui/components/dialog";
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
 } from "@coss-app/ui/components/drawer";
@@ -113,6 +116,9 @@ export function ResponsiveDialog({
             <DrawerTitle>{title}</DrawerTitle>
           </DrawerHeader>
           <div className="p-5">{children}</div>
+          <DrawerFooter>
+            <DrawerClose render={<Button variant="ghost" />}>關閉</DrawerClose>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     );
