@@ -15,7 +15,7 @@
   - `bg-warning-muted` ↔ `text-warning`
   - `bg-destructive-muted` ↔ `text-destructive-foreground`
   - `bg-muted`／`bg-secondary` ↔ `text-foreground` 或 `text-muted-foreground`
-- 對比：`placeholder`、`border-strong` 只用於 placeholder、表頭、次要圖示、停用文字，不放主要資訊。`warning-bright`（亮橘）對比不足：不放白字、不單獨當文字色。`star` 只給評分星星。
+- 對比：`placeholder`、`border-strong` 只用於 placeholder、表頭、次要圖示、停用文字，不放主要資訊。`warning-bright`（亮橘）對比不足：不放白字、不單獨當文字色。
 - 資訊不只靠顏色：每個狀態同時有文字或圖示（Badge 帶文字、Alert 帶圖示）。
 
 ## 按鈕
@@ -48,10 +48,13 @@
 
 - 字體 Inter＋中文系統字，全站只用這一套，不另指定 `font-family`。
 - 字重只用 400／500／600：內文 400，標題／按鈕／標籤 600；不用 `font-bold`、`font-extrabold`。
-- 字距預設（0），不加 `tracking-*`。行高：單行組件 1，多行段落 1.5。
+- 字距預設（0），不加 `tracking-*`（只有登入頁品牌副標用 6px 字距）。行高：單行組件 1，多行段落 1.5。
 
 | 層級 | 大小 / 字重 | Tailwind |
 | --- | --- | --- |
+| 歡迎頁超大標（少用） | 40 / 600 | `text-40 font-semibold` |
+| 登入頁品牌名 | 30 / 600 | `text-3xl font-semibold` |
+| 大型數字、區塊大標 | 25 / 600 | `text-25 font-semibold` |
 | 彈窗標題、詳情頁標題 | 20 / 600 | `text-xl font-semibold` |
 | 面板標題 | 18 / 600 | `text-lg font-semibold` |
 | 對話內文、空狀態說明 | 16 / 400 | `text-base` |
@@ -59,6 +62,8 @@
 | 標籤、表單 label、側欄分組標題 | 13 / 600 | `text-13 font-semibold` |
 | 中繼資料、訊息時間 | 13 / 400 | `text-13 text-muted-foreground` |
 | 表頭、時間戳記 | 12 / 400 | `text-xs text-placeholder` |
+
+長文（知識庫文章、公告、rich text）用 `Typography*` 組件，不自己拼字級。
 
 13px 一律用 `text-13`，不寫 `text-[13px]`／`text-[0.8125rem]`（任意值會被 lint 擋）。舊碼遷移：`grep -rlE 'text-\[(13px|0\.8125rem)\]' src | xargs sed -i -E 's/text-\[(13px|0\.8125rem)\]/text-13/g'`。
 
@@ -70,7 +75,7 @@
 - 間距以 4px 為單位，常用 4／8／10／16／20／30。面板內距 20（`p-5`）、彈窗內距 30、側欄左右 16。
 - 陰影：一般面板不加陰影，靠 `bg-background`（底）與 `bg-card`（白色面板）的明度差分層。只有浮在內容上的東西（選單、彈窗、Toast）有陰影（組件已內建）；自己做的浮層用 `shadow-menu`／`shadow-float`。
 - 不替輸入框加預設框線，不替一般面板加外框。
-- `className` 範圍：有 variant 的組件（Button、Badge、Alert、Input…）只放版面，外觀換 variant／size；其他組件可加排版、語意文字色、`gap-*`；容器類（Card*、ScrollArea、Command、Empty…）可再加內距、邊框、圓角、底色。範圍由 `@coss-app/ui/lint.json` 的 contracts 定義。
+- `className` 範圍：有 variant 的組件（Button、Badge、Alert、Toggle…）只放版面，外觀換 variant／size；其他組件可加排版、語意文字色、`gap-*`；容器類（Card*、ScrollArea、Command、Empty…）可再加內距、邊框、圓角、底色。範圍由 `@coss-app/ui/lint.json` 的 contracts 定義。
 
 ## 版面
 

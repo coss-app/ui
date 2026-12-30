@@ -145,6 +145,10 @@ Oxlint 的 `extends` 不繼承 `settings`，所以 `settings` 要自己寫一份
 - 引用組件匯出的樣式函式（如 `navigationMenuTriggerStyle()`）會被 `require-static-classes` 回報；那是官方用法，在該行加 `eslint-disable-next-line shadcn/require-static-classes -- 原因`。
 - `lint.json` 與 `check-usage.mjs` 互補：lint 管組件的 `className` 與顏色；`check-usage.mjs` 另抓 `asChild`、`data-[state=…]`、本地 `@/components/ui/` import（沒裝 ESLint 的專案也能跑）。
 
+## 合併 class
+
+要條件組合 class 時用套件的 `cn`：`import { cn } from "@coss-app/ui/lib/utils";`。它認得 `text-13`／`text-25`／`text-40` 與 `shadow-menu`／`shadow-tab`／`shadow-float`；專案自己用 `tailwind-merge` 預設設定做的 `cn` 會把 `text-13` 當成文字色而丟掉。
+
 ## 深色模式
 
 `<html class="dark">` 即切換；`dark:` 前綴跟著 `.dark` class。Next.js 用 `next-themes`（`attribute="class"`）。

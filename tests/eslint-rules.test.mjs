@@ -154,3 +154,29 @@ describe("font-medium（專案設定）", () => {
     assert.equal((await lint("calendar.tsx")).length, 0);
   });
 });
+
+describe("組件原始碼的樣式規則（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const count = async (classes, name) => {
+    const filePath = new URL(`../packages/ui/src/components/ui/${name}`, import.meta.url).pathname;
+    const [result] = await eslint.lintText(`export const a = "${classes}";\n`, { filePath });
+    return result.messages.length;
+  };
+
+  const cases = [
+    ["預設陰影", ["shadow", "shadow-sm", "shadow-lg", "dark:shadow-xl", "group-data-[viewport=false]/menu:shadow"], ["shadow-menu shadow-tab shadow-float shadow-none", "shadow-[0_0_0_1px_var(--border)] drop-shadow-lg"]],
+    ["字距", ["tracking-widest", "sm:tracking-tight", "tracking-[6px]"], ["text-sm", "tracking-number"]],
+    ["純白 class", ["text-white", "hover:bg-white"], ["text-primary-foreground bg-primary-foreground"]],
+    ["Radix 狀態選擇器", ["data-[state=open]:flex", "data-[state=hidden]:fade-out"], ["data-[state=selected]:bg-muted data-open:flex", "group-data-[state=done]/x:flex"]],
+    ["25px、40px 任意字級", ["text-[25px]", "text-[40px]", "text-[2.5rem]"], ["text-25 text-40"]],
+  ];
+
+  for (const [name, bad, good] of cases) {
+    it(`擋下${name}`, async () => {
+      for (const file of ["x.tsx", "calendar.tsx"]) {
+        for (const classes of bad) assert.equal(await count(classes, file), 1, `${file} ${classes}`);
+        for (const classes of good) assert.equal(await count(classes, file), 0, `${file} ${classes}`);
+      }
+    });
+  }
+});

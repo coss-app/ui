@@ -32,11 +32,11 @@ import pkg from "../../../../packages/ui/package.json";
 
 | 組件類型 | 可以放 | 不可以放 |
 | --- | --- | --- |
-| 有 variant 的組件（Button、Badge、Alert、Input…） | 版面：寬度、margin、對齊、定位 | 內距、顏色、圓角：改用 variant／size |
+| 有 variant 的組件（Button、Badge、Alert、Toggle…） | 版面：寬度、margin、對齊、定位 | 內距、顏色、圓角：改用 variant／size |
 | 一般組件 | 版面、排版（字級、行高）、語意文字色、`gap-*` | 內距、底色、圓角 |
 | 容器類（Card 與其 Header／Content／Footer、ScrollArea、Command、Empty…） | 再加內距、邊框、圓角、底色 | 原始色票、任意值 |
 
-標題類組件（`*Title`、`*Description`、`*Label`）禁止 `font-bold`，字重只用 400／500／600。
+標題與文字類組件（`*Title`、`*Description`、`*Label`、`Typography*`）禁止 `font-bold`，字重只用 400／500／600。
 
 不管哪一類，原始色票（`bg-red-500`）、任意值（`p-[13px]`）與動態組出的 class 一律檢查。
 
@@ -136,7 +136,7 @@ JSX 子節點位置要用大括號包起來：`{/* eslint-disable-next-line … 
 | 檢查 | 管什麼 |
 | --- | --- |
 | 本頁的 lint | 組件的 `className`、顏色、任意值、inline style |
-| skill 的 `check-usage.mjs` | `asChild`、`data-[state=…]`、本地 `@/components/ui/` import、`font-bold` |
+| skill 的 `check-usage.mjs` | `asChild`、`data-[state=…]`、本地 `@/components/ui/` import、`font-bold`、`tracking-*`、預設陰影、`h-screen`、`transition-all` |
 | `tsc` 型別檢查 | 不存在的 variant 與 prop |
 
 在專案的 `AGENTS.md` 或 `CLAUDE.md` 加一行，讓 AI 助理寫完自己檢查：

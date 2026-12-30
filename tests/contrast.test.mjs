@@ -43,6 +43,8 @@ const PAIRS = [
   ["warning", "warning-muted"],
   ["destructive-foreground", "destructive-muted"],
   ["primary-muted-foreground", "primary-muted"],
+  ["card", "destructive-foreground"],
+  ["primary-foreground", "primary"],
 ];
 
 for (const [mode, theme, hoverAlpha] of [["淺色", light, 0.1], ["深色", dark, 0.2]]) {

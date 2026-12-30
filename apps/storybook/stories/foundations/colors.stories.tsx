@@ -93,7 +93,7 @@ function ColorTokens() {
   return (
     <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-[25px] font-semibold text-heading">色彩 Tokens</h1>
+        <h1 className="text-25 font-semibold text-heading">色彩 Tokens</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           以下色彩變數讀自 globals.css 的 :root，已全部內建在套件裡，專案 import globals.css 就能使用，不需要新增。HEX 是目前主題（淺色／深色）的實際值，切換工具列的主題時會跟著更新。
           完整 globals.css 原始碼在下方 Show code，可直接複製。專案請用 @import "@coss-app/ui/globals.css"；若貼上原始碼，檔頭的 ./shadcn-tailwind.css（套件內檔案）與 tw-animate-css 要一併處理。

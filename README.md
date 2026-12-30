@@ -1,6 +1,6 @@
 # 🎨 @coss-app/ui
 
-coss 公司的 React 組件庫：67 個組件套好公司設計規範，安裝後直接用。
+coss 公司的 React 組件庫：68 個組件套好公司設計規範，安裝後直接用。
 
 | 重點        | 說明                                                                             |
 | ----------- | -------------------------------------------------------------------------------- |
@@ -8,6 +8,8 @@ coss 公司的 React 組件庫：67 個組件套好公司設計規範，安裝�
 | 🌈 設計規範 | 依 [DESIGN.md](./DESIGN.md) 的靛藍＋主色藍配色，內建深色模式                     |
 | 🧱 技術基礎 | shadcn/ui（Base UI 版）＋ Tailwind CSS v4                                        |
 | 📦 公開套件 | 發佈在 npmjs（MIT），安裝不需要 token                                            |
+
+[快速開始](#-快速開始) · [Claude Code skill](#-claude-code-skill) · [使用須知](#-使用須知) · [專案結構](#-專案結構) · [腳本](#-腳本) · [指令](#-指令) · [規則](#-規則) · [Hooks](#-hooks) · [維護](#%EF%B8%8F-維護)
 
 ## 🚀 快速開始
 
@@ -112,7 +114,7 @@ up-design/                # up-design 報告
 | `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…            |
 | `npm run typecheck`        | 型別檢查                                                    |
 | `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml            |
-| `npm test`                 | lint 規則、check-usage、hook、alias、組件文字與觸控底線測試 |
+| `npm test`                 | lint 規則、check-usage、hook、文件一致性、組件與對比測試    |
 | `npm run build`            | 建置套件到 `packages/ui/dist`                               |
 | `npm run build-storybook`  | 建置文件站靜態檔                                            |
 | `npm run changeset`        | 新增待發佈變更                                              |

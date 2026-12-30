@@ -50,7 +50,7 @@
             ]
           },
           {
-            "pattern": "(Title|Description|Label)$",
+            "pattern": "^Typography|(Title|Description|Label)$",
             "allow": [
               "layout",
               "typography",

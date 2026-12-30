@@ -95,6 +95,10 @@ skill 附一支檢查腳本 `check-usage.mjs`，AI 寫完程式後會用它掃�
 | `font-bold`                                                              | 標題與按鈕用 `font-semibold`，內文用預設 |
 | `asChild`、`data-[state=…]`                                              | `render`、`data-open` 等                 |
 | 本地的 `@/components/ui/` import                                         | `@coss-app/ui/components/<名稱>`         |
+| `tracking-*`                                                             | 移除，字距一律 0                         |
+| `shadow-lg` 等預設陰影                                                   | `shadow-menu`、`shadow-float`            |
+| `h-screen`、`100vh`                                                      | `h-dvh`、`min-h-svh`                     |
+| `transition-all`                                                         | 列出實際變化的屬性                       |
 | `user-scalable=no`、`maximum-scale=1`                                    | 移除，不停用縮放                         |
 | 大於 0 的 `tabindex`                                                     | 靠 DOM 順序，只用 0 或 -1                |
 | 按鈕寫「確定」「OK」                                                     | 「動詞＋受詞」（「刪除工單」）           |

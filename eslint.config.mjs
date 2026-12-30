@@ -28,17 +28,49 @@ const transitionAll = [
   { selector: "TemplateElement[value.raw=/\\btransition-(all(?![\\w-])|\\[all[,_\\]])/]", message: "不用 transition-all，列出實際變化的屬性（transition-[background-color,box-shadow]）。" },
 ];
 
-const textSize13 = [
-  { selector: "Literal[value=/\\btext-\\[(13px|0\\.8125rem)\\]/]", message: "13px 字級用 text-13，不寫 text-[13px]／text-[0.8125rem]。" },
-  { selector: "TemplateElement[value.raw=/\\btext-\\[(13px|0\\.8125rem)\\]/]", message: "13px 字級用 text-13，不寫 text-[13px]／text-[0.8125rem]。" },
+const restricted = (pattern, message) => [
+  { selector: `Literal[value=/${pattern}/]`, message },
+  { selector: `TemplateElement[value.raw=/${pattern}/]`, message },
 ];
+
+const textSize = restricted(
+  "\\btext-\\[(13px|0\\.8125rem|25px|1\\.5625rem|40px|2\\.5rem)\\]",
+  "13／25／40px 字級用 text-13／text-25／text-40，不寫任意值。",
+);
+
+const defaultShadow = restricted(
+  "(?<![\\w-])shadow(-(2xs|xs|sm|md|lg|xl|2xl))?(?![\\w-])",
+  "陰影只用 shadow-menu／shadow-tab／shadow-float（DESIGN.md「陰影與層次」）。",
+);
+
+const tracking = restricted("(?<![\\w-])-?tracking-((tighter|tight|normal|wide|wider|widest)(?![\\w-])|\\[|\\()", "字距一律 0，不用 tracking-*（DESIGN.md「Typography Rules」）。");
+
+const pureWhite = restricted(
+  "(?<![\\w-])(text|bg)-white(?![\\w-])",
+  "用 text-primary-foreground／bg-primary-foreground 等語意 token，不用 text-white／bg-white。",
+);
+
+const radixState = restricted(
+  "(?<![\\w-])data-\\[state=(open|closed|hidden|visible|on|off|active|inactive|checked|unchecked)\\]",
+  "Base UI 的狀態屬性是 data-open、data-checked…，不是 data-[state=…]。",
+);
 
 const mediumWeight = [
   { selector: "Literal[value=/\\bfont-medium\\b/]", message: "font-medium 只給日期格、圖表數值與 Kbd；其他用 400 或 600（DESIGN.md「Typography Rules」）。" },
   { selector: "TemplateElement[value.raw=/\\bfont-medium\\b/]", message: "font-medium 只給日期格、圖表數值與 Kbd；其他用 400 或 600（DESIGN.md「Typography Rules」）。" },
 ];
 
-const uiSyntax = [asChild, nestedComponents, ...fontWeight, ...transitionAll, ...textSize13];
+const uiSyntax = [
+  asChild,
+  nestedComponents,
+  ...fontWeight,
+  ...transitionAll,
+  ...textSize,
+  ...defaultShadow,
+  ...tracking,
+  ...pureWhite,
+  ...radixState,
+];
 
 export default defineConfig([
   { ignores: ["**/storybook-static/**", "**/dist/**", "**/node_modules/**", "**/.cache/**"] },
