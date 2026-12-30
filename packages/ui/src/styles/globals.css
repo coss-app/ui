@@ -32,12 +32,12 @@
   --destructive: #ef4564;
   --destructive-foreground: #c7334e;
   --destructive-muted: #fff1f4;
-  --success-foreground: #008746;
+  --success-foreground: #007e41;
   --success-muted: #ecfef5;
-  --info: #0066ff;
+  --info: #0062f5;
   --info-muted: #f1f6ff;
   --info-foreground: #0032b1;
-  --warning: #c65300;
+  --warning: #b84d00;
   --warning-muted: #fff4ec;
   --warning-bright: #ff8227;
   --toast: #1e1e1e;
@@ -208,7 +208,7 @@
   --secondary-foreground: #e4e7f7;
   --muted: #232845;
   --muted-foreground: #9aa3cf;
-  --placeholder: #6f79a8;
+  --placeholder: #8b94c1;
   --accent: #262c4e;
   --accent-foreground: #e4e7f7;
   --destructive: #ff6b85;
