@@ -17,6 +17,15 @@ describe("文件與原始碼一致", () => {
     assert.deepEqual(missing, []);
   });
 
+  it("design-rules.md「色彩」提到的 token 都存在", () => {
+    const section = read("plugins/coss-ui/skills/coss-ui/references/design-rules.md").match(/^## 色彩$([\s\S]*?)^## /m)[1];
+    const tokens = new Set([...read("packages/ui/src/styles/globals.css").matchAll(/^\s*--(?:color-)?([\w-]+):/gm)].map((match) => match[1]));
+    const missing = [...section.matchAll(/`([a-z][a-z0-9-]*)`/g)]
+      .map((match) => match[1])
+      .filter((name) => name !== "black" && !tokens.has(name) && !tokens.has(name.replace(/^(bg|text|border)-/, "")));
+    assert.deepEqual(missing, []);
+  });
+
   it("文件寫的組件數等於實際組件數", () => {
     const actual = list("packages/ui/src/components/ui").filter((file) => file.endsWith(".tsx")).length;
     for (const file of ["README.md", "plugins/coss-ui/skills/coss-ui/SKILL.md", "apps/storybook/stories/docs/01-home.mdx"]) {

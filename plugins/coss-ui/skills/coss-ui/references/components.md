@@ -2,7 +2,7 @@
 
 # coss UI 組件索引
 
-對應 `@coss-app/ui` **0.8.1**，共 67 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
+對應 `@coss-app/ui` **0.8.1**，共 68 個組件。每個組件的 props 與互動範例以文件站為準（連結在各組件下方）。
 
 引用一律走 `@coss-app/ui/components/<檔名>`；以下 import 為可直接複製的完整匯出清單，只留用到的名稱。
 
@@ -696,7 +696,7 @@ import {
 
 [文件](https://ui.coss.com.tw/?path=/docs/navigation-tabs--docs)
 
-## Data Display（14）
+## Data Display（15）
 
 ### AspectRatio · `aspect-ratio`
 
@@ -930,6 +930,35 @@ import {
 ```
 
 [文件](https://ui.coss.com.tw/?path=/docs/data-display-trace--docs)
+
+### Typography · `typography`
+
+長文排版（知識庫文章、公告、rich text）：標題、段落、引言、清單、行內程式碼、連結；彈窗與卡片標題改用各自的 *Title。
+
+```tsx
+import {
+  TypographyH1,
+  TypographyH2,
+  TypographyH3,
+  TypographyH4,
+  TypographyLead,
+  TypographyP,
+  TypographyMuted,
+  TypographySmall,
+  TypographyBlockquote,
+  TypographyList,
+  TypographyInlineCode,
+  TypographyLink,
+  typographyH1Variants,
+  typographyPVariants,
+} from "@coss-app/ui/components/typography";
+```
+
+`typographyH1Variants` — size：**default** · display · hero（粗體為預設）
+
+`typographyPVariants` — size：**default** · lg（粗體為預設）
+
+[文件](https://ui.coss.com.tw/?path=/docs/data-display-typography--docs)
 
 ## Feedback（6）
 

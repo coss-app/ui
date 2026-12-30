@@ -20,7 +20,7 @@
 
 | 情境                                           | 用                                                   |
 | ---------------------------------------------- | ---------------------------------------------------- |
-| 一般下拉選值                                   | `Select`（Root 傳 `items`；手機自動改法見 ux-rules） |
+| 一般下拉選值                                   | `Select`（Root 傳 `items`；手機不會自動切換，依 ux-rules 自行改用 `Drawer`） |
 | 不引入 Drawer 的簡單表單、要原生手機選擇器     | `NativeSelect`（簡易替代，非首選）                   |
 | 選項多、需搜尋或可多選（標籤、負責人）         | `Combobox`（多選用 `ComboboxChips`）                 |
 | 全域搜尋、跳頁、執行指令（Cmd+K）              | `Command`（`CommandDialog`）                         |
@@ -114,6 +114,16 @@ MessageScrollerProvider > MessageScroller > MessageScrollerViewport > MessageScr
 - 客戶訊息 `Bubble variant="secondary"`、客服回覆 `default`；`align` 與 `Message` 的 `align` 一致。
 - 附件放在對話或輸入區：`Attachment`（含上傳中、失敗、重試狀態）。
 - 日期分隔、「以下為新訊息」：`Marker variant="separator"`。
+
+## 文字：Typography／`*Title`／字級 class
+
+| 情境 | 用 |
+| --- | --- |
+| 知識庫文章、公告、說明頁等多段長文 | `TypographyH1`–`H4`、`TypographyP`／`TypographyList`／`TypographyBlockquote`（長文加 `size="lg"`）、`TypographyLink` |
+| 卡片、彈窗、空狀態的標題與說明 | 各組件的 `*Title`／`*Description` |
+| 版面裡單一短句 | 直接用字級 class（`text-sm text-muted-foreground`） |
+
+標題層級照內容結構選，要換外觀用 `size` 或 `render`。表格用 `Table`。
 
 ## 版面工具
 

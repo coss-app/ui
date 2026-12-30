@@ -56,6 +56,22 @@ after(async () => {
 });
 
 describe("組件實際渲染", () => {
+  it("Typography 可用 render 換標籤，外觀與標題層級分開", async () => {
+    const { TypographyH1, TypographyList } = await component("typography");
+    const title = renderToStaticMarkup(h(TypographyH1, { size: "hero", render: h("p") }, "歡迎"));
+    assert.match(title, /^<p [^>]*class="[^"]*text-40/);
+    assert.match(renderToStaticMarkup(h(TypographyList, { render: h("ol") })), /^<ol /);
+  });
+
+  it("Label 與 Badge 合併後保留 13px 字級與文字色", async () => {
+    const { Label } = await component("label");
+    const { Badge } = await component("badge");
+    for (const html of [renderToStaticMarkup(h(Label, null, "負責人")), renderToStaticMarkup(h(Badge, null, "處理中"))]) {
+      assert.match(html, /\btext-13\b/);
+      assert.match(html, /\btext-(foreground|muted-foreground)\b/);
+    }
+  });
+
   it("Slider 的滑塊數等於值的個數", async () => {
     const { Slider } = await component("slider");
     const thumbs = (props) => count(renderToStaticMarkup(h(Slider, props)), 'data-slot="slider-thumb"');

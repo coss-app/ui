@@ -25,6 +25,11 @@ describe("skill 的 check-usage.mjs", () => {
     ["pure-black", '<div className="text-black" />'],
     ["font-weight", '<div className="font-bold" />'],
     ["as-child", "<DialogTrigger asChild />"],
+    ["letter-spacing", '<div className="tracking-widest" />'],
+    ["default-shadow", '<div className="shadow-lg" />'],
+    ["viewport-height", '<div className="min-h-screen" />'],
+    ["viewport-height", 'const s = { height: "100vh" };'],
+    ["transition-all", '<div className="transition-all" />'],
     ["radix-state-selector", '<div className="data-[state=open]:flex" />'],
     ["local-ui-import", 'import { Button } from "@/components/ui/button";'],
     ["disable-zoom", 'const viewport = "width=device-width, user-scalable=no";'],
@@ -57,7 +62,7 @@ describe("skill 的 check-usage.mjs", () => {
 
   it("放行 tabIndex 0、-1 與 maximum-scale 大於 1", () => {
     const file = path.join(dir, "ok-a11y.tsx");
-    fs.writeFileSync(file, 'const a = <div tabIndex={0} />;\nconst b = <div tabIndex={-1} />;\nconst v = "width=device-width, maximum-scale=5";\n');
+    fs.writeFileSync(file, 'const id = "tracking-number";\nconst a = <div tabIndex={0} />;\nconst b = <div tabIndex={-1} />;\nconst v = "width=device-width, maximum-scale=5";\n');
     assert.equal(run(file).status, 0);
   });
 

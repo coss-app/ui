@@ -30,6 +30,26 @@ const RULES = [
     message: "純黑：內文用 text-foreground，次要用 text-muted-foreground",
   },
   {
+    id: "letter-spacing",
+    re: /(?<![\w-])-?tracking-(?:(?:tighter|tight|normal|wide|wider|widest)(?![\w-])|\[|\()/,
+    message: "字距一律 0：移除 tracking-*（只有登入頁品牌副標例外，該行加 coss-ui-ignore）",
+  },
+  {
+    id: "default-shadow",
+    re: /(?<![\w-])shadow-(?:2xs|xs|sm|md|lg|xl|2xl)(?![\w-])/,
+    message: "陰影只給浮層：用 shadow-menu／shadow-float，一般面板不加陰影",
+  },
+  {
+    id: "viewport-height",
+    re: /(?<![\w-])(?:min-)?h-screen(?![\w-])|\b100vh\b/,
+    message: "手機網址列會讓高度溢出：改用 h-dvh／min-h-svh，見 references/ux-rules.md「8. 視窗高度、safe area 與捲動」",
+  },
+  {
+    id: "transition-all",
+    re: /\btransition-(?:all(?![\w-])|\[all[,_\]])/,
+    message: "列出實際變化的屬性（transition-[background-color,box-shadow]），不用 transition-all，見 references/ux-rules.md「12. 動態」",
+  },
+  {
     id: "font-weight",
     re: /\bfont-(?:bold|extrabold|black)\b/,
     message: "字重只用 400／500／600：標題與按鈕用 font-semibold，內文用預設",

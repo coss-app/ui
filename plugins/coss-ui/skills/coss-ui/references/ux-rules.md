@@ -108,6 +108,7 @@
 - 使用者要比對的數字（金額、計數、統計）加 `tabular-nums` 並靠右，位數才對得齊；即時更新的數字更要加，避免寬度抖動。
 - 約 50–1,000 筆、未分頁也未虛擬化的重列表，每列加 `content-visibility: auto` 與 `contain-intrinsic-size: auto <列高>`，略過畫面外的渲染，不必加依賴。≥ 1,000 筆仍走分頁或虛擬捲動。
 - 空狀態：0 筆與搜尋無結果都要有明確空狀態，且分開說明；0 筆附下一步動作（「建立第一張工單」），搜尋無結果提供「清除篩選」。筆數剛好一頁與多一筆時，分頁與「共 N 筆」不得出錯。≥ 1,000 筆要分頁或虛擬捲動。
+- 長文：每行約 40 個全形字以內（`max-w-xl` 一類）；內文中的連結要有底線，不只靠顏色；長文用 16px、行高 1.5 以上。
 
 ## 5. 觸控與輸入
 
@@ -274,6 +275,7 @@
 - 減少動態時不能讓內容停在隱藏：進場的起始狀態（`opacity: 0`）只在動畫真的會跑時套用；偏好減少動態時一律直接顯示最終狀態。
 - 內容不依賴捲動觀察器才出現：`whileInView`、`IntersectionObserver` 的進場只在能執行時才從 `opacity: 0` 起手；observer 沒觸發、JS 失敗，或元素已在首屏時，要顯示最終狀態。
 - 裝飾用的背景影片與循環動畫在 `prefers-reduced-motion` 下停止（不 `autoplay`、顯示 poster）。
+- 轉場只列出實際會變的屬性（`transition-colors`、`transition-[opacity,transform]`），不用 `transition-all`。
 
 ## 13. 可及性
 
@@ -291,7 +293,7 @@
 - 文字放大：瀏覽器縮放 200% 或系統大字級時，文字不得被固定高度裁切；包住多行文字的容器不用固定高度。
 - 骨架容器 `role="status"`＋`aria-busy="true"`＋`sr-only` 載入文字，骨架本體 `aria-hidden`；toast、未讀數等動態更新用適當等級的 `aria-live`。
 - 表格表頭用 `th scope`，可排序欄位加 `aria-sort`；`<html lang>` 依語系。
-- 「跳到主要內容」連結是第一個 Tab 停點；每頁有 `h1` 且標題不跳級；不用大於 0 的 `tabindex`；圖片有 `alt`（裝飾用 `alt=""`）。
+- 「跳到主要內容」連結是第一個 Tab 停點；每頁有 `h1` 且標題不跳級（層級依內容結構，要換外觀用 `size` 或 `render`，不為了字級跳級）；不用大於 0 的 `tabindex`；圖片有 `alt`（裝飾用 `alt=""`）。
 - 切換狀態要對輔助科技公開：選單、展開鈕 `aria-expanded`，切換鈕 `aria-pressed`。複合元件（分頁籤、選單、listbox）用套件的 primitives，不自己寫鍵盤處理。
 - 系統偏好（動態以外）：
   - `color-scheme`：`globals.css` 已在 `:root` 設 `light`、`.dark` 設 `dark`，原生控制項、捲軸、表單欄位自動跟著；專案不用另補。

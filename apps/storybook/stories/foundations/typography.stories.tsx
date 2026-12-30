@@ -29,7 +29,7 @@ function TypeScale() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-[25px] font-semibold text-heading">字級 Typography</h1>
+        <h1 className="text-25 font-semibold text-heading">字級 Typography</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           字體 Inter，中文走系統字（PingFang TC、Microsoft JhengHei）。字重只用 400 / 500 / 600；單行行高 100%、多行 1.5；字距 0。
         </p>
