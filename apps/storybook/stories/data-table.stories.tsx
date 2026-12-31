@@ -95,7 +95,7 @@ export const Selection: Story = {
   args: { selectable: true, selectionActions: <Button variant="outline">轉派</Button> },
   parameters: {
     docs: {
-      description: { story: "表頭只勾選本頁；本頁全選後可再「選取全部 N 筆」。換頁、排序不會清掉選取。" },
+      description: { story: "表頭只勾選本頁；本頁全選後可再「選取全部 N 筆」。換頁、排序不會清掉選取；已不在 `data` 裡的列（篩掉或刪除）會移出選取，並呼叫 `onRowSelectionChange`。" },
     },
   },
 };
@@ -105,7 +105,7 @@ export const ServerSide: Story = {
     docs: {
       description: {
         story:
-          "`manual` 表示 `data` 只有目前這一頁，排序與分頁由後端處理：依 `sorting`、`pagination` 重新查詢，並傳入總筆數 `rowCount`。改變排序時會自動回到第 1 頁。合計也要由後端提供。",
+          "`manual` 表示 `data` 只有目前這一頁，排序與分頁由後端處理：依 `sorting`、`pagination` 重新查詢，並傳入總筆數 `rowCount`；沒有總筆數時可省略，只顯示目前範圍。總筆數變少、目前頁已不存在時，會以最後一頁呼叫 `onPaginationChange`。改變排序時會自動回到第 1 頁。合計也要由後端提供。",
       },
     },
   },

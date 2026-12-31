@@ -60,9 +60,23 @@ const mediumWeight = [
   { selector: "TemplateElement[value.raw=/\\bfont-medium\\b/]", message: "font-medium 只給日期格、圖表數值與 Kbd；其他用 400 或 600（DESIGN.md「Typography Rules」）。" },
 ];
 
+const portalClick = {
+  selector:
+    "JSXAttribute[name.name='onClick']:has(CallExpression[callee.property.name='closest']):not(:has(CallExpression[callee.object.property.name='currentTarget'][callee.property.name='contains']))",
+  message: "Popover、Drawer 內的點擊會經 React 冒泡到外層；依 target 判斷前先用 currentTarget.contains(target) 排除。",
+};
+
+const react19Only = {
+  selector:
+    "MemberExpression[object.name='React'][property.name=/^(use|useEffectEvent|useActionState|useOptimistic|Activity)$/]",
+  message: "套件支援 React 18.2 以上，不用 React 19 才有的 API。",
+};
+
 const uiSyntax = [
   asChild,
   nestedComponents,
+  portalClick,
+  react19Only,
   ...fontWeight,
   ...transitionAll,
   ...textSize,

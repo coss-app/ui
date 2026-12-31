@@ -272,15 +272,53 @@ function DataTable<TData extends RowData>({
     onRowSelectionChange
   )
 
+  const totalUnknown = manual && paginated && rowCount === undefined
   const total = manual ? (rowCount ?? data.length) : data.length
   const pageSize = paginated ? pagination.pageSize : Math.max(total, 1)
   const pageCount = Math.max(Math.ceil(total / pageSize), 1)
-  const pageIndex =
-    !paginated || (manual && rowCount === undefined)
-      ? paginated
-        ? pagination.pageIndex
-        : 0
+  const pageIndex = !paginated
+    ? 0
+    : totalUnknown
+      ? pagination.pageIndex
       : Math.min(pagination.pageIndex, pageCount - 1)
+  const firstRow = pageIndex * pageSize + 1
+  const lastRow = totalUnknown
+    ? pageIndex * pageSize + data.length
+    : Math.min((pageIndex + 1) * pageSize, total)
+  const hasNextPage = totalUnknown
+    ? data.length >= pageSize
+    : pageIndex < pageCount - 1
+
+  const pageOutOfRange =
+    manual &&
+    paginated &&
+    !loading &&
+    total > 0 &&
+    pageIndex !== pagination.pageIndex
+
+  React.useEffect(() => {
+    if (pageOutOfRange) {
+      setPagination((previous) => ({ ...previous, pageIndex }))
+    }
+  }, [pageOutOfRange, pageIndex])
+
+  const selectedIds = Object.keys(rowSelection)
+  const dataIds =
+    selectable && !manual && !loading && data.length > 0 && selectedIds.length > 0
+      ? new Set(data.map(getRowId))
+      : undefined
+  const selectionStale =
+    dataIds !== undefined && selectedIds.some((id) => !dataIds.has(id))
+
+  React.useEffect(() => {
+    if (dataIds && selectionStale) {
+      setRowSelection((previous) =>
+        Object.fromEntries(
+          Object.entries(previous).filter(([id]) => dataIds.has(id))
+        )
+      )
+    }
+  }, [selectionStale])
 
   const table = useTable({
     features,
@@ -309,7 +347,10 @@ function DataTable<TData extends RowData>({
         setPagination((previous) => ({ ...previous, pageIndex: 0 }))
       }
     },
-    onPaginationChange: setPagination,
+    onPaginationChange: (updater) =>
+      setPagination((previous) =>
+        functionalUpdate(updater, { ...previous, pageIndex })
+      ),
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
   })
@@ -679,11 +720,11 @@ function DataTable<TData extends RowData>({
         </div>
       )}
 
-      {paginated && total > 0 && (
+      {paginated && (total > 0 || (totalUnknown && pageIndex > 0)) && (
         <Pagination aria-label={`${label}分頁`}>
           <PaginationInfo aria-live="polite">
-            第 {pageIndex * pageSize + 1}–
-            {Math.min((pageIndex + 1) * pageSize, total)} 筆，共 {total} 筆
+            {total > 0 && `第 ${firstRow}–${lastRow} 筆`}
+            {!totalUnknown && `，共 ${total} 筆`}
           </PaginationInfo>
           <PaginationContent>
             <PaginationItem>
@@ -704,7 +745,7 @@ function DataTable<TData extends RowData>({
                 variant="ghost"
                 size="icon"
                 aria-label="下一頁"
-                disabled={loading || pageIndex >= pageCount - 1}
+                disabled={loading || !hasNextPage}
                 onClick={() => table.nextPage()}
               >
                 <ChevronRightIcon />
