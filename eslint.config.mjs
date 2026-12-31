@@ -72,7 +72,14 @@ const react19Only = {
   message: "套件支援 React 18.2 以上，不用 React 19 才有的 API。",
 };
 
+const movingWithoutSlot = {
+  selector:
+    "JSXOpeningElement:not([name.name=/Icon$/]):not(:has(> JSXAttribute[name.name='data-slot'])):has(Literal[value=/(?<![\\w-])transition(?![\\w-])|(?<![\\w-])transition-(transform|\\[[^\\]]*(transform|translate|scale|rotate|width|height|top|left|right|bottom|padding|margin))/])",
+  message: "會位移或改尺寸的元素要有 data-slot，globals.css 的減少動態規則才管得到。",
+};
+
 const uiSyntax = [
+  movingWithoutSlot,
   asChild,
   nestedComponents,
   portalClick,

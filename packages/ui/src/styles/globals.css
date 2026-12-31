@@ -323,6 +323,23 @@
     [data-ending-style] {
       scale: none !important;
     }
+    [data-slot],
+    [data-slot] svg {
+      transition-property:
+        opacity, color, background-color, border-color, outline-color,
+        box-shadow, fill, stroke !important;
+    }
+    [data-slot="accordion-content"] {
+      animation: none !important;
+    }
+    [data-slot="navigation-menu-content"][data-starting-style],
+    [data-slot="navigation-menu-content"][data-ending-style] {
+      translate: none !important;
+    }
+    [data-slot="message-scroller-button"] {
+      --tw-translate-y: 0 !important;
+      scale: none !important;
+    }
     [data-slot="sheet-content"][data-starting-style],
     [data-slot="sheet-content"][data-ending-style] {
       translate: none !important;

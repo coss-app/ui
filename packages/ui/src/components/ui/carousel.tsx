@@ -33,6 +33,8 @@ type CarouselContextProps = {
 const EDITABLE =
   "input, textarea, select, [contenteditable]:not([contenteditable='false'])"
 
+const REDUCED_MOTION = { "(prefers-reduced-motion: reduce)": { duration: 0 } }
+
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
 
 function useCarousel() {
@@ -58,6 +60,7 @@ function Carousel({
     {
       ...opts,
       axis: orientation === "horizontal" ? "x" : "y",
+      breakpoints: { ...REDUCED_MOTION, ...opts?.breakpoints },
     },
     plugins
   )
