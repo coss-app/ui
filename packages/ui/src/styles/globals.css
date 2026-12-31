@@ -290,6 +290,15 @@
   scrollbar-color: transparent transparent;
 }
 
+@keyframes progress-indeterminate {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

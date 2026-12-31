@@ -72,6 +72,26 @@ describe("組件實際渲染", () => {
     }
   });
 
+  it("Progress 沒有值時長條仍看得到", async () => {
+    const { Progress } = await component("progress");
+    const indicator = (value) => renderToStaticMarkup(h(Progress, { value })).match(/<div[^>]*data-slot="progress-indicator"[^>]*>/)[0];
+    assert.match(indicator(null), / data-indeterminate=""/);
+    assert.match(indicator(null), /data-indeterminate:w-2\/5/);
+    assert.match(indicator(40), /width:40%/);
+  });
+
+  it("側欄子選單目前頁面有 aria-current", async () => {
+    const { SidebarMenuSubButton } = await component("sidebar");
+    assert.match(renderToStaticMarkup(h(SidebarMenuSubButton, { isActive: true, href: "/a" }, "甲")), /aria-current="page"/);
+    assert.doesNotMatch(renderToStaticMarkup(h(SidebarMenuSubButton, { href: "/a" }, "甲")), /aria-current/);
+  });
+
+  it("Chart 的 id 含符號時，顏色選擇器仍有效", async () => {
+    const { ChartStyle } = await component("chart");
+    const html = renderToStaticMarkup(h(ChartStyle, { id: 'chart-a.b"c', config: { open: { color: "red" } } }));
+    assert.ok(html.includes('[data-chart="chart-a.b\\"c"] {'), html);
+  });
+
   it("Slider 的滑塊數等於值的個數", async () => {
     const { Slider } = await component("slider");
     const thumbs = (props) => count(renderToStaticMarkup(h(Slider, props)), 'data-slot="slider-thumb"');

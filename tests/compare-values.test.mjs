@@ -12,6 +12,11 @@ describe("表格排序比較", () => {
     const [a, b] = [new Date(2026, 0, 2), new Date(2025, 11, 31)];
     assert.deepEqual(sort([a, b]), [b, a]);
   });
+  it("無效日期當空值，不打亂其他日期", () => {
+    const [bad, a, b, c] = [new Date(NaN), new Date(2025, 0, 1), new Date(2026, 0, 1), new Date(2027, 0, 1)];
+    assert.deepEqual(sort([c, bad, a, b]), [bad, a, b, c]);
+    assert.equal(compareValues(bad, null), 0);
+  });
   it("空值排在最前面，0 不算空值", () => {
     assert.deepEqual(sort([1, null, 0]), [null, 0, 1]);
     assert.deepEqual(sort(["b", "", "a"]), ["", "a", "b"]);
