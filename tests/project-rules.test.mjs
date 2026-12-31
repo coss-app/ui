@@ -50,6 +50,26 @@ describe("文件與原始碼一致", () => {
   });
 });
 
+describe("規則檔要求的設定", () => {
+  it("文件站的分類順序與 skill 索引一致", () => {
+    const order = JSON.parse(read("scripts/build-manifest.mjs").match(/const CATEGORY_ORDER = (\[[^\]]*\]);/)[1]);
+    const preview = read("apps/storybook/.storybook/preview.tsx");
+    const sorted = [...preview.matchAll(/^ {10}"([^"]+)",$/gm)].map((match) => match[1]);
+    assert.deepEqual(sorted, ["使用手冊", "Foundations", ...order]);
+  });
+
+  it("globals.css 掃描組件目錄，--font-sans 帶後備值", () => {
+    const css = read("packages/ui/src/styles/globals.css");
+    assert.match(css, /^@source "\.\.\/components";$/m, "消費端 Tailwind 靠 @source 掃描 dist 內的 class");
+    assert.match(css, /--font-sans:\s*var\(--font-sans, "Inter"\)/, "沒有後備值會自我參照成循環，整條 font-family 失效");
+  });
+
+  it("plugin.json 不設 version", () => {
+    const plugin = JSON.parse(read("plugins/coss-ui/.claude-plugin/plugin.json"));
+    assert.equal("version" in plugin, false, "無 version 時以 git commit 判斷更新，每次改動都拿得到");
+  });
+});
+
 describe("發佈設定", () => {
   it("套件的 exports 路徑沒有減少", () => {
     const { exports } = JSON.parse(read("packages/ui/package.json"));

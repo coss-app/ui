@@ -114,7 +114,7 @@ up-design/                # up-design 報告
 | `npm run verify`           | 全部檢查：typecheck、lint、test、manifest、deps…            |
 | `npm run typecheck`        | 型別檢查                                                    |
 | `npm run lint`             | ESLint（含無註釋規則與 `lint.json`）＋ html／yml            |
-| `npm test`                 | lint 規則、check-usage、hook、文件一致性、組件與對比測試    |
+| `npm test`                 | lint 規則、`lint.json`、check-usage、hook、文件、組件、對比    |
 | `npm run build`            | 建置套件到 `packages/ui/dist`                               |
 | `npm run build-storybook`  | 建置文件站靜態檔                                            |
 | `npm run changeset`        | 新增待發佈變更                                              |
@@ -130,8 +130,8 @@ up-design/                # up-design 報告
 
 | 名稱                                                               | 用途                                                                          |
 | ------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| [`claude-code-skill.md`](./.claude/rules/claude-code-skill.md)     | skill 維護：產生檔勿手改、plugin.json 不設 version、檢查腳本與 lint.json 同步 |
-| [`globals-css.md`](./.claude/rules/globals-css.md)                 | globals.css 慣例：掃描來源、字體後備值、色彩 token 與說明                     |
+| [`claude-code-skill.md`](./.claude/rules/claude-code-skill.md)     | skill 維護：產生檔勿手改、檢查腳本與硬規則同步                                |
+| [`globals-css.md`](./.claude/rules/globals-css.md)                 | globals.css 慣例：減少動態規則、色彩 token 與說明                             |
 | [`release.md`](./.claude/rules/release.md)                         | 發版與部署：changeset、release／docs workflow、secrets、trusted publishing    |
 | [`shadcn-cli.md`](./.claude/rules/shadcn-cli.md)                   | 加組件：`--overwrite` 先看 diff、shadcn-tailwind.css 同步                     |
 | [`storybook-branding.md`](./.claude/rules/storybook-branding.md)   | 文件站品牌：分頁標題、favicon、建置後改寫 `<title>`、靜態檔                   |
