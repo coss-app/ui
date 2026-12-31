@@ -14,12 +14,12 @@ function toComparable(value: unknown) {
 }
 
 export function compareValues(left: unknown, right: unknown) {
-  if (isBlank(left) || isBlank(right)) {
-    return Number(isBlank(right)) - Number(isBlank(left))
-  }
-
   const a = toComparable(left)
   const b = toComparable(right)
+  if (isBlank(a) || isBlank(b)) {
+    return Number(isBlank(b)) - Number(isBlank(a))
+  }
+
   if (typeof a === "number" && typeof b === "number") return a - b
   return collator.compare(String(a), String(b))
 }

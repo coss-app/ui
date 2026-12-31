@@ -122,6 +122,25 @@ describe("DatePicker", () => {
   }
 });
 
+describe("Sidebar", () => {
+  it("Ctrl+B 切換側欄，但不搶富文字編輯器與已處理的按鍵", async () => {
+    const { SidebarProvider } = await component("sidebar");
+    const calls = [];
+    await render(
+      h(SidebarProvider, { onOpenChange: (open) => calls.push(open) }, h("input"), h("div", { contentEditable: true, suppressContentEditableWarning: true }, h("p", null, "內文"))),
+    );
+    const press = (target) =>
+      act(async () => target.dispatchEvent(new window.KeyboardEvent("keydown", { key: "b", ctrlKey: true, bubbles: true, cancelable: true })));
+    await press(document.querySelector("p"));
+    const input = document.querySelector("input");
+    input.addEventListener("keydown", (event) => event.preventDefault(), { once: true });
+    await press(input);
+    assert.deepEqual(calls, []);
+    await press(input);
+    assert.deepEqual(calls, [false]);
+  });
+});
+
 describe("DataTable", () => {
   const columns = [{ accessorKey: "id", header: "編號" }];
   const items = (count, start = 1) => Array.from({ length: count }, (_, index) => ({ id: String(start + index) }));
