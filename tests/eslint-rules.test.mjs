@@ -155,6 +155,15 @@ describe("組件原始碼的執行環境（專案設定）", () => {
     assert.equal((await lint(handler("!e.currentTarget.contains(e.target) || "))).length, 0);
   });
 
+  it("會位移或改尺寸的元素要有 data-slot", async () => {
+    const element = (slot, classes) => `export const a = <div ${slot} className={cn("${classes}", b)} />;\n`;
+    for (const classes of ["transition-transform", "transition duration-200", "transition-[opacity,width]"]) {
+      assert.equal((await lint(element("", classes))).length, 1, classes);
+      assert.equal((await lint(element('data-slot="x"', classes))).length, 0, classes);
+    }
+    assert.equal((await lint(element("", "transition-colors transition-[background-color,border-color]"))).length, 0);
+  });
+
   it("擋下 React 18 沒有的 API", async () => {
     assert.equal((await lint("export const a = () => React.useEffectEvent(() => {});\n")).length, 1);
     assert.equal((await lint("export const a = () => React.useEffect(() => {});\n")).length, 0);
