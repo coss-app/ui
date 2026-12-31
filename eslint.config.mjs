@@ -139,7 +139,11 @@ export default defineConfig([
       "no-restricted-imports": [
         "error",
         {
-          paths: [{ name: "cn", message: "改用 @/lib/utils 的 cn。" }],
+          paths: [
+            { name: "cn", message: "改用 @/lib/utils 的 cn。" },
+            { name: "@base-ui/react", message: "整包入口會載入全部組件；改用子路徑 @base-ui/react/<組件>。" },
+            { name: "react-day-picker/locale", message: "整包入口會載入全部語系；改用 react-day-picker/locale/<語系>。" },
+          ],
           patterns: [
             { group: ["./*", "../*"], message: "組件內部 import 一律用 @/…。" },
             { group: ["@radix-ui/*", "radix-ui"], message: "組件是 Base UI，不是 Radix。" },

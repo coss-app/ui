@@ -161,6 +161,17 @@ describe("組件原始碼的執行環境（專案設定）", () => {
   });
 });
 
+describe("組件不從整包入口 import（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const filePath = new URL("../packages/ui/src/components/ui/x.tsx", import.meta.url).pathname;
+  const count = async (source) => (await eslint.lintText(`import { a } from "${source}";\nexport const b = a;\n`, { filePath }))[0].messages.length;
+
+  it("擋下整包入口，放行子路徑", async () => {
+    for (const source of ["@base-ui/react", "react-day-picker/locale"]) assert.equal(await count(source), 1, source);
+    for (const source of ["@base-ui/react/combobox", "react-day-picker/locale/zh-TW", "react-day-picker"]) assert.equal(await count(source), 0, source);
+  });
+});
+
 describe("font-medium（專案設定）", () => {
   const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
   const lint = async (name) =>

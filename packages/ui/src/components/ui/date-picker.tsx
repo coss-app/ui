@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { CalendarIcon } from "lucide-react"
-import { zhTW } from "react-day-picker/locale"
+import { zhTW } from "react-day-picker/locale/zh-TW"
 import {
   formatDateText,
   formatYear,

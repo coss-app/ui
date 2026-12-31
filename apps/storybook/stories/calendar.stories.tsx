@@ -1,7 +1,7 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { DateRange } from "react-day-picker";
-import { zhTW } from "react-day-picker/locale";
+import { zhTW } from "react-day-picker/locale/zh-TW";
 import { Calendar } from "@coss-app/ui/components/calendar";
 
 const month = new Date(2026, 10, 1);
