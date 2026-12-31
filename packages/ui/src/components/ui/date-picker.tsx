@@ -56,9 +56,16 @@ function getMonthRange(
   max?: string
 ) {
   const thisYear = new Date().getFullYear()
+  const minDate = parseIsoDate(min)
+  const maxDate = parseIsoDate(max)
   const firstYear = Math.max(thisYear - 100, calendar === "roc" ? 1912 : 0)
-  const start = parseIsoDate(min) ?? new Date(firstYear, 0, 1)
-  const end = parseIsoDate(max) ?? new Date(thisYear + 10, 11, 31)
+  const lastYear = maxDate?.getFullYear() ?? thisYear
+  const start =
+    minDate ??
+    new Date(lastYear < firstYear ? lastYear - 100 : firstYear, 0, 1)
+  const end =
+    maxDate ??
+    new Date(Math.max(thisYear, minDate?.getFullYear() ?? 0) + 10, 11, 31)
   return {
     startMonth: selected && selected < start ? selected : start,
     endMonth: selected && selected > end ? selected : end,
@@ -88,7 +95,14 @@ function DatePicker({
   const isMobile = useIsMobile()
   const panelRef = React.useRef<HTMLDivElement>(null)
 
-  const value = valueProp === undefined ? innerValue : (valueProp ?? "")
+  const controlled = valueProp !== undefined
+  const [wasControlled, setWasControlled] = React.useState(controlled)
+  if (wasControlled !== controlled) {
+    setWasControlled(controlled)
+    if (!controlled) setInnerValue("")
+  }
+
+  const value = controlled ? (valueProp ?? "") : innerValue
   const limits = { calendar, min, max }
   const invalid = Boolean(getDateError(value, limits))
   const selected = parseIsoDate(value)

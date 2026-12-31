@@ -25,6 +25,7 @@
     "@shadcn/lint": "0.2.5",
     "@typescript-eslint/parser": "^8.72.1",
     "eslint": "^9.39.5",
+    "jsdom": "^31.3.0",
     "tailwind-csstree": "^0.4.2"
   }
 }

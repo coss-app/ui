@@ -144,6 +144,23 @@ describe("components 屬性內不定義組件（專案設定）", () => {
   });
 });
 
+describe("組件原始碼的執行環境（專案設定）", () => {
+  const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
+  const filePath = new URL("../packages/ui/src/components/ui/x.tsx", import.meta.url).pathname;
+  const lint = async (source) => (await eslint.lintText(source, { filePath }))[0].messages;
+
+  it("依 target 判斷的 onClick 要先排除浮層冒泡上來的點擊", async () => {
+    const handler = (guard) => `export const a = <div onClick={(e) => { if (${guard}e.target.closest("button")) return; focus(); }} />;\n`;
+    assert.equal((await lint(handler(""))).length, 1);
+    assert.equal((await lint(handler("!e.currentTarget.contains(e.target) || "))).length, 0);
+  });
+
+  it("擋下 React 18 沒有的 API", async () => {
+    assert.equal((await lint("export const a = () => React.useEffectEvent(() => {});\n")).length, 1);
+    assert.equal((await lint("export const a = () => React.useEffect(() => {});\n")).length, 0);
+  });
+});
+
 describe("font-medium（專案設定）", () => {
   const eslint = new ESLint({ cwd: new URL("..", import.meta.url).pathname });
   const lint = async (name) =>
