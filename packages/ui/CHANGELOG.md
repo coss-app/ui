@@ -1,5 +1,23 @@
 # @coss-app/ui
 
+## 0.9.1
+
+### Patch Changes
+
+- 5cb21b9: 系統設定「減少動態」時，組件只保留淡入與顏色變化：側欄、手風琴、`TraceCollapsible`、`NavigationMenu`、`Switch`、`Carousel` 等不再滑動或逐格改變尺寸。
+- 84d4b65: `Combobox` 與 `DatePicker` 只載入用到的 Base UI 組件與繁中語系，縮短開發伺服器、測試與 SSR 的載入時間並降低記憶體用量。
+- 24f0e91: 修正 `DatePicker`：點月曆的年月選單或空白處時，焦點不再跳到輸入框（`InputGroupAddon` 不再處理浮層內的點擊）；受控的 `value` 變回 `undefined`（例如表單 `reset()`）時會清空；只給很晚的 `min` 或很早的 `max` 時，月曆不再空白。
+
+  修正 `DataTable`：資料變少後按一次上一頁就會換頁；`manual` 模式的目前頁已不存在時，以最後一頁呼叫 `onPaginationChange`；`manual` 沒給 `rowCount` 時可以往下翻，且不顯示錯誤的總筆數；前端模式下已不在 `data` 裡的列（篩掉或刪除）會移出選取，並呼叫 `onRowSelectionChange`。
+
+- 48c14f8: 修正 `DataTable` 排序遇到無效日期時順序錯亂（改當空值處理）。
+
+  修正 `SidebarProvider` 的 Ctrl／⌘ ＋ B 會搶走富文字編輯器的粗體；`SidebarMenuSubButton` 的目前頁面補上 `aria-current="page"`；`SidebarRail` 在表單內不再送出表單。
+
+  修正 `Progress` 的 `value={null}` 只顯示空軌道，現在會有由左往右移動的長條；減少動態時改為淡入淡出。
+
+  修正 `ChartContainer` 的 `id` 含句點等符號時顏色失效。
+
 ## 0.9.0
 
 ### Minor Changes
